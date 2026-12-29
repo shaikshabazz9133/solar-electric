@@ -1,0 +1,27 @@
+/* Everything runs off --loader-time, set in PageLoader.tsx. The hold is part of
+   the keyframes rather than a delay, so the site-wide reduced-motion rule (which
+   cuts durations to nothing) skips the loader altogether. */
+.loader { animation: leave var(--loader-time) linear forwards; }
+@keyframes leave {
+  0%, 72% { opacity: 1; visibility: visible; backdrop-filter: blur(24px); animation-timing-function: ease-in-out; }
+  100% { opacity: 0; visibility: hidden; backdrop-filter: blur(0); }
+}
+
+/* The logo goes first, so it never overlaps the page coming into focus. */
+.brand { animation: brand var(--loader-time) linear forwards; }
+@keyframes brand { 0%, 64% { opacity: 1; transform: none; } 76%, 100% { opacity: 0; transform: scale(1.06); } }
+
+.mark { animation: mark 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes mark { from { opacity: 0; transform: scale(0.7); } }
+
+.ring { animation: ring 1.1s linear infinite; }
+@keyframes ring { to { transform: rotate(360deg); } }
+
+.name { animation: name 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes name { 0%, 20% { opacity: 0; transform: translateY(10px); } }
+
+.bar { transform-origin: left; animation: bar var(--loader-time) linear forwards; }
+@keyframes bar {
+  0% { transform: scaleX(0); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  62%, 100% { transform: scaleX(1); }
+}
