@@ -102,7 +102,7 @@ export function WhyUs() {
         {/* `auto` centre column: the portrait sets its own width and the two
             card columns share whatever is left, so they stay equal to each
             other however wide the viewport gets. */}
-        <div className="mt-14 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-stretch lg:gap-8 xl:gap-10">
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-stretch lg:gap-8 xl:gap-10">
           <div className="flex flex-col gap-5">
             {left.map((pillar, index) => (
               <Reveal key={pillar.title} delay={0.08 * index}>

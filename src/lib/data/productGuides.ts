@@ -102,7 +102,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
     heroImage: { src: "/images/hero/solar-crew.jpg", position: "center 42%" },
     rangeTitle: "The modules we stock",
     rangeDescription:
-      "Tier-1 panels chosen on field failure rates and warranty responsiveness, not on datasheet headlines. Pricing depends on system design, roof access and incentives, so we quote rather than list.",
+      "Tier-1 panels chosen on field failure rates and warranty responsiveness, not on datasheet headlines. Choose a brand to see its panels, then ask us for a quote on your roof.",
     sections: [
       {
         heading: "What are solar panels and why do you need them?",
@@ -172,8 +172,8 @@ export const categoryGuides: Record<string, CategoryGuide> = {
     },
     detail: {
       features: [
-        "Efficiency up to 23.4%",
-        "N-type TOPCon and HJT cells",
+        "Efficiency up to 24.5%",
+        "N-type TOPCon and ABC cells",
         "Low temperature coefficient",
         "Positive power tolerance",
         "All-black aesthetic options",
@@ -183,7 +183,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
         heading: "About the range",
         body: [
           "Every module we carry is a Tier-1 product from a manufacturer with a bankable balance sheet, a local distribution arm and a warranty department that answers the phone. That last part matters more than any datasheet line: a 30-year warranty from a company that folds in year eight is worth nothing.",
-          "We keep the range deliberately narrow. Three modules cover almost every roof we see — a high-yield bifacial for tight roof planes, an all-black panel for street-facing arrays, and a heterojunction module where every square foot has to earn its keep. If your roof needs something else, we will source it and tell you why.",
+          "We keep the range deliberately narrow. Four brands cover almost every roof we see: Jinko, Trina and Tongwei for proven N-type dual-glass panels, and AIKO for all-black, back-contact panels where space is tight or the array faces the street. If your roof needs something else, we will source it and tell you why.",
         ],
       },
       pricing: {
@@ -192,11 +192,11 @@ export const categoryGuides: Record<string, CategoryGuide> = {
           "Indicative turnkey pricing — panels, inverter, mounting, labour, permitting and commissioning included. Your number depends on roof access, switchboard condition and which incentives you qualify for.",
         columns: ["System size", "Panels used", "Total installed", "Price per watt"],
         rows: [
-          ["6.6 kW", "15–16 modules (410–460 W)", "$11,400 – $14,200", "$1.73 – $2.15"],
-          ["8.0 kW", "18–20 modules (410–460 W)", "$13,200 – $16,400", "$1.65 – $2.05"],
-          ["10.0 kW", "22–24 modules (410–460 W)", "$15,800 – $19,500", "$1.58 – $1.95"],
-          ["13.0 kW", "29–32 modules (410–460 W)", "$19,900 – $24,600", "$1.53 – $1.89"],
-          ["20.0 kW", "44–48 modules (410–460 W)", "$29,400 – $36,000", "$1.47 – $1.80"],
+          ["6.6 kW", "13–14 modules (475–510 W)", "$11,400 – $14,200", "$1.73 – $2.15"],
+          ["8.0 kW", "16–17 modules (475–510 W)", "$13,200 – $16,400", "$1.65 – $2.05"],
+          ["10.0 kW", "20–22 modules (475–510 W)", "$15,800 – $19,500", "$1.58 – $1.95"],
+          ["13.0 kW", "26–28 modules (475–510 W)", "$19,900 – $24,600", "$1.53 – $1.89"],
+          ["20.0 kW", "40–43 modules (475–510 W)", "$29,400 – $36,000", "$1.47 – $1.80"],
         ],
         note:
           "Ranges are for standard composition or metal roofs with a compliant switchboard, before any federal or utility incentive. Tile, slate, two-storey and structural upgrades are priced on inspection. We put a fixed number in writing after the site visit — never a moving one.",
@@ -204,10 +204,10 @@ export const categoryGuides: Record<string, CategoryGuide> = {
       priceCards: {
         heading: "Common system sizes",
         items: [
-          { name: "6.6 kW, 15 modules", price: "$11,400", note: "Small to average home" },
-          { name: "8.0 kW, 18 modules", price: "$13,200", note: "Average home with AC" },
-          { name: "10.0 kW, 22 modules", price: "$15,800", note: "Most common install" },
-          { name: "13.0 kW, 29 modules", price: "$19,900", note: "Large home or EV" },
+          { name: "6.6 kW, 14 modules", price: "$11,400", note: "Small to average home" },
+          { name: "8.0 kW, 17 modules", price: "$13,200", note: "Average home with AC" },
+          { name: "10.0 kW, 21 modules", price: "$15,800", note: "Most common install" },
+          { name: "13.0 kW, 27 modules", price: "$19,900", note: "Large home or EV" },
         ],
       },
       priceNotes: [
@@ -216,7 +216,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
           intro:
             "The entry point for a genuinely useful array, and the size most people price first.",
           bullets: [
-            { label: "15 – 16 modules at 410 – 460 W", body: "approximately $11,400 – $14,200 installed" },
+            { label: "13 – 14 modules at 475 – 510 W", body: "approximately $11,400 – $14,200 installed" },
             { label: "Ideal for", body: "a smaller home, or a household that uses most of its power in the evening" },
             { label: "Typical production", body: "roughly 9,500 – 11,000 kWh a year in Central Texas" },
           ],
@@ -228,62 +228,50 @@ export const categoryGuides: Record<string, CategoryGuide> = {
           intro:
             "The most common size we install, and usually the best value per watt for a family home.",
           bullets: [
-            { label: "22 – 24 modules at 410 – 460 W", body: "approximately $15,800 – $19,500 installed" },
+            { label: "20 – 22 modules at 475 – 510 W", body: "approximately $15,800 – $19,500 installed" },
             { label: "Ideal for", body: "a household with central air conditioning and a pool pump or an EV" },
             { label: "Typical production", body: "roughly 14,500 – 16,500 kWh a year in Central Texas" },
           ],
           closing:
             "The fixed costs are spread across more panels here, so the price per watt drops noticeably against a 6.6 kW build for a much larger result.",
         },
-        {
-          heading: "Premium and high-efficiency modules",
-          intro:
-            "What the step up to heterojunction or bifacial actually costs on a real roof.",
-          bullets: [
-            { label: "410 W all-black mono PERC", body: "approximately $1.53 – $1.95 per watt installed" },
-            { label: "440 W bifacial N-type TOPCon", body: "approximately $1.58 – $2.15 per watt installed" },
-            { label: "460 W heterojunction", body: "approximately $1.73 – $2.15 per watt installed" },
-          ],
-          closing:
-            "The premium is worth paying when roof area is the constraint. Where there is room to spread out, the cheaper module reaches the same annual production for less money.",
-        },
       ],
       tables: [
         {
           heading: "Cell technology compared",
           intro:
-            "The three technologies on our range, and what actually separates them once they are on a roof in August.",
+            "The two technologies in our range against the older types they replace.",
           columns: ["Technology", "Efficiency", "Temp. coefficient", "Annual degradation", "Best for"],
           rows: [
-            ["Mono PERC", "21.3%", "-0.30%/°C", "0.55%", "Street-facing, all-black roofs"],
-            ["N-type TOPCon", "22.6%", "-0.29%/°C", "0.40%", "Standard roofs with room"],
-            ["Heterojunction (HJT)", "23.4%", "-0.24%/°C", "0.25%", "Small or complex roofs"],
+            ["N-type ABC (AIKO)", "24.3 – 24.5%", "-0.26%/°C", "0.35%", "Small, complex or street-facing roofs"],
+            ["N-type TOPCon", "23.6 – 23.8%", "-0.26 to -0.29%/°C", "0.35 – 0.40%", "Standard roofs with room"],
+            ["Mono PERC", "~21%", "-0.35%/°C", "0.55%", "No longer specified"],
             ["Polycrystalline", "~17%", "-0.40%/°C", "0.70%", "No longer specified"],
           ],
           note:
-            "Temperature coefficient is the number that matters most here. A module losing 0.24% per degree above test conditions holds noticeably more output through a 105°F afternoon than one losing 0.40%, whatever the headline efficiency says.",
+            "Temperature coefficient is the number that matters most here. A module losing 0.26% per degree above test conditions holds noticeably more output through a 105°F afternoon than one losing 0.40%, whatever the headline efficiency says.",
         },
       ],
       series: {
         heading: "The module families we install",
         intro:
-          "Four options cover almost every roof we quote. Which one you land on is decided by available area, shading and how visible the array will be.",
+          "Four families cover almost every roof we quote. Which one you land on is decided by available area, shading and how visible the array will be.",
         items: [
           {
-            heading: "Bifacial N-type TOPCon",
-            body: "Our default 440 W module. N-type cells hold their output better in heat and degrade at 0.40% a year rather than 0.55%. The rear face picks up reflected light, worth up to 10% on a light-coloured roof and close to nothing on dark shingle.",
+            heading: "Jinko Tiger Neo",
+            body: "N-type TOPCon cells between two sheets of 1.6 mm glass. Choose the 475 W full black for visible roofs, or the longer 510 W black frame when you want more output from fewer panels.",
           },
           {
-            heading: "All-black mono PERC",
-            body: "410 W with a black frame, black backsheet and no visible busbars. Slightly lower efficiency than the bifacial, and the right call on any roof plane that faces the street or sits under an HOA. Costs less per watt, too.",
+            heading: "Trina Vertex S+",
+            body: "A 475 W dual-glass panel at 21 kg, rated to 5400 Pa on the front and 4000 Pa on the rear. A dependable default for homes and small commercial rooftops.",
           },
           {
-            heading: "Heterojunction (HJT)",
-            body: "460 W and 23.4% efficient, with the best temperature coefficient and the slowest degradation curve in the range. You buy this when roof area is the binding constraint and every square foot has to produce.",
+            heading: "AIKO Neostar",
+            body: "485 W and 490 W all-black panels, up to 24.5% efficient. The contacts sit behind the cell, so the face is clean and shade costs you less. You buy this when roof area is tight or looks matter.",
           },
           {
-            heading: "Large-format commercial",
-            body: "550 W and up on a longer frame, for ground mounts and large shed roofs where the racking cost per module matters more than fitting neatly around dormers. Sized to the inverter and the interconnection agreement rather than to the roof outline.",
+            heading: "Tongwei TNC",
+            body: "A 475 W N-type panel with 1.6 mm glass on both faces and a black frame. The value pick of the range, with the same 23.8% efficiency class as panels that cost more.",
           },
         ],
         note:
@@ -292,7 +280,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
       pros: {
         heading: "What we like",
         items: [
-          "Tier-1 manufacturers with the balance sheet to honour a 25-year term",
+          "30-year performance warranty on every panel in the range",
           "N-type cells hold their output far better through a 105°F afternoon",
           "Positive power tolerance — you never receive less than the label",
           "All-black options that keep a street-facing roof looking deliberate",
@@ -303,7 +291,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
         heading: "Worth knowing before you sign",
         items: [
           "High-efficiency modules cost more per watt than standard panels",
-          "Bifacial gain is real on light roofs and near-zero on dark shingle",
+          "Product warranties differ: 15 years on Tongwei and Trina, 25 on Jinko, 30 on AIKO",
           "Cells are manufactured overseas, so a claim can take weeks, not days",
           "A shaded roof needs optimisers or microinverters, which adds cost",
         ],
@@ -340,15 +328,15 @@ export const categoryGuides: Record<string, CategoryGuide> = {
         points: [
           {
             heading: "Standard residential roof",
-            body: "Plenty of unshaded south or west-facing area? A 410–440 W module gives you the lowest cost per watt and hits your production target without paying for efficiency you do not need.",
+            body: "Plenty of unshaded south or west-facing area? A 475 W Tongwei or Trina panel gives you the lowest cost per watt and hits your production target without paying for efficiency you do not need.",
           },
           {
             heading: "Small or complex roof",
-            body: "Limited area, dormers, or several small planes? Step up to a 460 W heterojunction module. Fewer panels, more output per square foot, and a cleaner-looking array.",
+            body: "Limited area, dormers, or several small planes? Step up to a 490 W AIKO panel. Fewer panels, more output per square foot, and a cleaner-looking array.",
           },
           {
             heading: "Street-facing and HOA-sensitive",
-            body: "Where the array is the first thing you see from the kerb, the all-black module is worth the small premium. Black frame, black backsheet, no visible busbars.",
+            body: "Where the array is the first thing you see from the kerb, the all-black module is worth the small premium. Look at the AIKO 485 W or the Jinko 475 W full black.",
           },
           {
             heading: "Commercial and high-consumption",
@@ -398,7 +386,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
         {
           question: "How long do solar panels actually last?",
           answer:
-            "The modules we install carry a 25 to 30-year performance warranty, guaranteeing at least 87% of rated output at year 30. In practice panels keep producing well past that — output simply drifts down by roughly 0.4% a year. The inverter is the component you should expect to replace once in the system's life.",
+            "The modules we install carry a 30-year performance warranty, guaranteeing at least 87% of rated output at year 30. In practice panels keep producing well past that — output simply drifts down by roughly 0.4% a year. The inverter is the component you should expect to replace once in the system's life.",
         },
         {
           question: "Do I need the most efficient panel available?",
@@ -424,12 +412,12 @@ export const categoryGuides: Record<string, CategoryGuide> = {
       verdict: {
         heading: "So, which module should you buy?",
         body: [
-          "If your roof has room to spread out, buy the 440 W bifacial and stop there. It is the best cost per watt in the range, the N-type cells hold up through August, and paying for more efficiency you do not need is money that would do more good on extra panels.",
-          "If roof area is the binding constraint — a small footprint, dormers, plant and vents eating into the usable planes — the heterojunction module earns its premium. You are buying watts per square foot, and that is exactly what it sells.",
-          "If the array faces the street, the all-black module is worth the small step up for how it looks, and it costs less per watt than the bifacial anyway. That is the rare case where the aesthetic choice is also the cheaper one.",
+          "If your roof has room to spread out, buy a 475 W Tongwei or Trina panel and stop there. They are the lowest-priced panels in the range, the N-type cells hold up through August, and paying for more efficiency you do not need is money that would do more good on extra panels.",
+          "If roof area is the binding constraint — a small footprint, dormers, plant and vents eating into the usable planes — the AIKO 490 W earns its premium. You are buying watts per square foot, and that is exactly what it sells.",
+          "If the array faces the street, an all-black panel is worth the small step up for how it looks. The Jinko 475 W full black costs less than the AIKO 485 W; the AIKO is the more efficient of the two.",
         ],
         pullQuote:
-          "Room to spread out? Buy the bifacial. Tight roof? Buy the heterojunction. Street-facing? Buy the all-black. Then spend what is left on more panels, not on a better badge.",
+          "Room to spread out? Buy the Tongwei or Trina. Tight roof? Buy the AIKO 490 W. Street-facing? Buy a full-black panel. Then spend what is left on more panels, not on a better badge.",
       },
     },
   },

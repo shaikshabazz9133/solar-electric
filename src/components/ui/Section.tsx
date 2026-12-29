@@ -49,7 +49,7 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "left",
   tone = "light",
   className,
   headingLevel: Heading = "h2",
@@ -67,7 +67,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4",
+        "flex flex-col gap-3",
         align === "center" ? "items-center text-center" : "items-start",
         className,
       )}
@@ -84,7 +84,7 @@ export function SectionHeading({
           className={cn(
             "text-display-lg",
             tone === "dark" && "text-white",
-            align === "center" ? "max-w-3xl" : "max-w-2xl",
+            "max-w-3xl",
           )}
         >
           {title}
@@ -96,7 +96,7 @@ export function SectionHeading({
           <p
             className={cn(
               "text-base leading-relaxed sm:text-lg",
-              align === "center" ? "max-w-2xl" : "max-w-xl",
+              "max-w-2xl",
               tone === "dark" ? "text-brand-100/80" : "text-ink-600",
             )}
           >

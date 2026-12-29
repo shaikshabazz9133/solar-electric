@@ -103,7 +103,7 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "relative isolate overflow-hidden bg-brand-950 pb-16 pt-32 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44",
+        "relative isolate overflow-hidden bg-brand-950 pb-12 pt-30 md:pb-16 md:pt-34 lg:pt-46",
         className,
       )}
     >
@@ -143,7 +143,7 @@ export function PageHero({
       </div>
 
       <Container>
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
           {crumbs ? (
             <Reveal duration={0.45}>
               <Breadcrumbs items={crumbs} />

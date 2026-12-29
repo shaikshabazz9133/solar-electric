@@ -22,9 +22,9 @@ export function CategoryGuide({ guide }: { guide: Guide }) {
   return (
     <section className="section-y bg-white">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-16 xl:gap-20">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-16 xl:gap-20">
           {/* Contents */}
-          <aside className="lg:sticky lg:top-28 lg:self-start">
+          <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <Reveal>
               <Eyebrow>Buyer&rsquo;s guide</Eyebrow>
               <nav
@@ -48,11 +48,11 @@ export function CategoryGuide({ guide }: { guide: Guide }) {
           </aside>
 
           {/* Prose */}
-          <div className="max-w-2xl">
+          <div className="min-w-0">
             {sections.map((section, index) => (
               <Reveal
                 key={section.id}
-                className="border-t border-ink-100 pt-10 first:border-0 first:pt-0 [&+*]:mt-14"
+                className="border-t border-ink-100 pt-8 first:border-0 first:pt-0 [&+*]:mt-8"
               >
                 <article id={section.id} className="scroll-mt-28">
                   <p className="font-mono text-[0.75rem] font-semibold tracking-[0.16em] text-flag-700">
@@ -115,7 +115,7 @@ export function CategoryGuide({ guide }: { guide: Guide }) {
             ))}
 
             {guide.closing ? (
-              <Reveal className="mt-14">
+              <Reveal className="mt-8">
                 <p className="rounded-3xl bg-brand-950 px-6 py-6 text-[1.0625rem] leading-relaxed text-brand-100 sm:px-8 sm:py-7">
                   {guide.closing.lead}
                   <Link

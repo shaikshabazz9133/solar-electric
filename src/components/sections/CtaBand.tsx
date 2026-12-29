@@ -22,7 +22,7 @@ export function CtaBand({
   primaryLabel?: string;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-brand-950 py-20 sm:py-24">
+    <section className="relative isolate overflow-hidden bg-brand-950 section-y">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid-drift absolute inset-0 opacity-60" />
         <Aurora tone="mixed" />
@@ -69,7 +69,7 @@ export function CtaBand({
           </Reveal>
 
           <Reveal delay={0.24}>
-            <ul className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+            <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
               {assurances.map((item) => (
                 <li
                   key={item.label}

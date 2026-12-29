@@ -193,7 +193,7 @@ export default async function ServiceDetailPage({ params }: Params) {
               title="Three things we do differently on this work"
             />
 
-            <StaggerGroup className="mt-14 grid gap-6 md:grid-cols-3">
+            <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-3">
               {service.scope.map((item) => {
                 return (
                   <StaggerItem key={item.title} className="h-full">
@@ -281,9 +281,8 @@ export default async function ServiceDetailPage({ params }: Params) {
             <SectionHeading
               eyebrow="Questions"
               title={`${service.title} — answered`}
-              className="mx-auto"
             />
-            <div className="mx-auto mt-12 max-w-3xl">
+            <div className="mt-8">
               <Accordion items={service.faqs} />
             </div>
           </Container>
@@ -314,7 +313,7 @@ export default async function ServiceDetailPage({ params }: Params) {
               </Reveal>
             </div>
 
-            <StaggerGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <StaggerGroup className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {suggestions.map((item) => (
                 <StaggerItem key={item.slug} className="h-full">
                   <ServiceCard service={item} />

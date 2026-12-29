@@ -57,9 +57,9 @@ export function ServiceCardDeck({ block }: { block: ServiceCardDeckBlock }) {
             a full-width row; three take a third each on desktop. */}
         <StaggerGroup
           className={cn(
-            "mt-12 grid gap-5 sm:mt-14",
+            "mt-8 grid gap-5",
             pair
-              ? "mx-auto max-w-4xl md:grid-cols-2"
+              ? "md:grid-cols-2"
               : "sm:grid-cols-2 lg:grid-cols-3",
           )}
           stagger={0.08}

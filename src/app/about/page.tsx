@@ -173,7 +173,7 @@ export default function AboutPage() {
             description="These are not posters in the break room. They are the reasons we win work and, occasionally, the reasons we lose it."
           />
 
-          <StaggerGroup className="mt-14 grid gap-5 sm:grid-cols-2">
+          <StaggerGroup className="mt-8 grid gap-5 sm:grid-cols-2">
             {values.map((value) => {
               return (
                 <StaggerItem key={value.title} className="h-full">
@@ -205,7 +205,7 @@ export default function AboutPage() {
 
           {/* The connector rail lives outside the <ol> so the list keeps only
               <li> children. */}
-          <div className="relative mx-auto mt-14 max-w-3xl">
+          <div className="relative mt-8">
             <div
               aria-hidden
               className="absolute left-[3.25rem] top-2 h-[calc(100%-1rem)] w-px bg-linear-to-b from-brand-200 via-brand-200 to-transparent sm:left-[4.5rem]"
@@ -244,7 +244,7 @@ export default function AboutPage() {
       </section>
 
       {/* Credentials */}
-      <section className="relative isolate overflow-hidden bg-brand-950 py-20 sm:py-24">
+      <section className="relative isolate overflow-hidden bg-brand-950 section-y">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-grid opacity-60" />
           <div className="absolute -left-24 top-0 size-120 rounded-full bg-brand-600/25 blur-3xl" />
@@ -258,7 +258,7 @@ export default function AboutPage() {
             description="Certificates are issued within one business day of request. Ask for them; a contractor who hesitates is telling you something."
           />
 
-          <StaggerGroup className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerGroup className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {credentials.map((item) => {
               return (
                 <StaggerItem key={item.label}>
@@ -281,7 +281,7 @@ export default function AboutPage() {
           </StaggerGroup>
 
           <Reveal delay={0.2}>
-            <dl className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-4">
+            <dl className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-4">
               {[
                 { value: 46, suffix: "", label: "People on staff" },
                 { value: 12, suffix: "", label: "Service vehicles" },
@@ -318,7 +318,7 @@ export default function AboutPage() {
             description="Residential and small commercial work across the Central Texas corridor. Larger commercial and industrial projects are taken statewide."
           />
 
-          <StaggerGroup className="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-3">
+          <StaggerGroup className="mt-8 flex flex-wrap gap-3">
             {siteConfig.serviceAreas.map((area) => (
               <StaggerItem key={area}>
                 <span className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white px-5 py-3 text-[0.9375rem] font-medium text-ink-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700">
@@ -330,7 +330,7 @@ export default function AboutPage() {
           </StaggerGroup>
 
           <Reveal delay={0.2}>
-            <p className="mt-10 text-center text-[0.9375rem] text-ink-500">
+            <p className="mt-8 text-[0.9375rem] text-ink-500">
               Outside these areas?{" "}
               <a
                 href={siteConfig.phoneHref}

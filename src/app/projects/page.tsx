@@ -56,26 +56,26 @@ export default function ProjectsPage() {
             ))}
           </dl>
 
-          <div className="mt-16">
+          <div className="mt-10">
             <SectionHeading
               align="left"
               eyebrow="Equipment"
               title="The kit behind every project"
               description="Every category we design, supply and install. Pick one to see it — and the exact hardware we fit."
             />
-            <div className="mt-12">
+            <div className="mt-8">
               <ProductShowcase />
             </div>
           </div>
 
-          <div className="mt-20">
+          <div className="mt-10">
             <SectionHeading
               align="left"
               eyebrow="Case studies"
               title="Six projects, four sectors, one standard"
               description="Filter by sector to see the work most like yours. Every project here is referenceable — ask and we will connect you with the client."
             />
-            <div className="mt-12">
+            <div className="mt-8">
               <ProjectsExplorer />
             </div>
           </div>

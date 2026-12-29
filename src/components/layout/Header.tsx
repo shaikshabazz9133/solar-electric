@@ -271,6 +271,7 @@ export function Header() {
               reduce={Boolean(reduce)}
               onMouseEnter={cancelClose}
               onMouseLeave={scheduleClose}
+              onNavigate={() => setOpenMenu(null)}
             />
           ) : null}
         </AnimatePresence>
@@ -296,11 +297,14 @@ function MegaMenu({
   reduce,
   onMouseEnter,
   onMouseLeave,
+  onNavigate,
 }: {
   item: NavItem;
   reduce: boolean;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
+  /** Category links only change the query string, so the pathname reset misses them. */
+  onNavigate: () => void;
 }) {
   return (
     <motion.div
@@ -320,7 +324,7 @@ function MegaMenu({
             takes over the overflow instead of pushing the viewport. */}
         <div className="grid max-h-[min(30rem,calc(100vh-11rem))] grid-cols-2 gap-1 overflow-y-auto overscroll-contain p-3 xl:grid-cols-3">
           {item.children?.map((child) => (
-            <MenuRow key={child.label} child={child} />
+            <MenuRow key={child.label} child={child} onNavigate={onNavigate} />
           ))}
         </div>
 
@@ -328,6 +332,7 @@ function MegaMenu({
           <p className="text-[0.8125rem] text-ink-500">{item.menuNote}</p>
           <Link
             href={item.href}
+            onClick={onNavigate}
             className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-brand-700 hover:text-brand-800"
           >
             View all {item.label.toLowerCase()}
@@ -340,10 +345,17 @@ function MegaMenu({
 }
 
 /** Icon beside a two-line description — used for the services menu. */
-function MenuRow({ child }: { child: NavChild }) {
+function MenuRow({
+  child,
+  onNavigate,
+}: {
+  child: NavChild;
+  onNavigate: () => void;
+}) {
   return (
     <Link
       href={child.href}
+      onClick={onNavigate}
       className="group/item flex gap-3 rounded-2xl p-3 transition-colors duration-200 hover:bg-brand-50"
     >
       <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-100 transition-all duration-300 group-hover/item:from-brand-600 group-hover/item:to-brand-700 group-hover/item:text-white group-hover/item:ring-brand-600">

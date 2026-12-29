@@ -4,7 +4,7 @@ import { ProductGridSkeleton, Skeleton } from "@/components/ui/Skeleton";
 export default function ProductsLoading() {
   return (
     <>
-      <section className="bg-brand-950 pb-16 pt-32 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44">
+      <section className="bg-brand-950 pb-12 pt-30 md:pb-16 md:pt-34 lg:pt-46">
         <Container>
           <div className="flex flex-col gap-6">
             <Skeleton className="h-4 w-40 bg-white/10" />
@@ -23,7 +23,7 @@ export default function ProductsLoading() {
             <Skeleton className="h-8 w-3/4" />
             <Skeleton className="h-4 w-full" />
           </div>
-          <div className="mt-14">
+          <div className="mt-8">
             <ProductGridSkeleton count={6} />
           </div>
         </Container>

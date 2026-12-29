@@ -49,3 +49,14 @@ same page as each other.
 The CC BY files require visible attribution wherever they are published — the
 same outstanding requirement carried by the hero, services and projects credits
 files. One credit line covering all four sets would satisfy every one of them.
+
+## Solar panel product shots and brand logos
+
+`panels/*.webp` and `../brands/*.webp` are manufacturer product images and logos
+for the real panels listed on `/products?category=solar-panels`. They were taken
+from solarwarehouses.com.au and are **not** openly licensed: confirm permission
+with the supplier or manufacturers before the site goes live.
+
+`panels/dimensions-*.webp` are our own drawings, made from the datasheet sizes.
+`tongwei-475w-drawing.webp` is from solarwarehouses.com.au. The PDFs in
+`public/datasheets` are the manufacturers' own datasheets.

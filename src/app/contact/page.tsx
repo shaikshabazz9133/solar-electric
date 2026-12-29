@@ -17,27 +17,31 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+/** Product category -> the service the quote form should pre-select. */
+const serviceForCategory: Record<string, string> = {
+  "solar-panels": "solar",
+  inverters: "solar",
+  "battery-storage": "battery",
+  "ev-chargers": "ev-charger",
+  "heat-pump": "electric-heat-pumps",
+  "air-conditioning": "air-conditioning",
+};
+
 type Props = {
   searchParams: Promise<{ topic?: string; product?: string; service?: string }>;
 };
 
 export default async function ContactPage({ searchParams }: Props) {
-  const { product, service } = await searchParams;
+  const { product, service, topic } = await searchParams;
 
   // Deep links from product and service cards pre-select the dropdown.
   const matchedProduct = products.find((item) => item.id === product);
+  const serviceSlug =
+    service ?? (matchedProduct && serviceForCategory[matchedProduct.category]);
   const matchedService =
-    services.find((item) => item.slug === service)?.title ??
-    (matchedProduct
-      ? matchedProduct.category === "solar-panels" ||
-        matchedProduct.category === "inverters"
-        ? "Solar Panel Systems"
-        : matchedProduct.category === "batteries"
-          ? "Battery Storage"
-          : matchedProduct.category === "ev-chargers"
-            ? "EV Charger Installation"
-            : "Something else"
-      : undefined);
+    services.find((item) => item.slug === serviceSlug)?.title ??
+    (matchedProduct ? "Something else" : undefined);
+  const notify = topic === "notify" && matchedProduct !== undefined;
 
   return (
     <>
@@ -121,7 +125,21 @@ export default async function ContactPage({ searchParams }: Props) {
             {/* Form */}
             <Reveal delay={0.1} direction="left">
               <div id="quote" className="scroll-mt-32">
-                <ContactForm defaultService={matchedService} />
+                <ContactForm
+                  key={`${product}-${service}-${topic}`}
+                  defaultService={matchedService}
+                  heading={notify ? "Notify me when it is back" : undefined}
+                  intro={
+                    notify
+                      ? "Leave your details and we will contact you when this product is available again."
+                      : undefined
+                  }
+                  defaultMessage={
+                    notify
+                      ? `Please let me know when the ${matchedProduct.name} is back in stock.`
+                      : undefined
+                  }
+                />
               </div>
             </Reveal>
           </div>
@@ -129,13 +147,13 @@ export default async function ContactPage({ searchParams }: Props) {
       </section>
 
       {/* Service area strip */}
-      <section className="border-t border-ink-100 bg-ink-50/60 py-14">
+      <section className="border-t border-ink-100 section-y bg-ink-50/60">
         <Container>
-          <div className="flex flex-col items-center gap-6 text-center">
+          <div className="flex flex-col items-start gap-6">
             <h2 className="font-display text-lg font-bold text-ink-950">
               Serving Austin and the Central Texas corridor
             </h2>
-            <ul className="flex flex-wrap justify-center gap-2.5">
+            <ul className="flex flex-wrap gap-2.5">
               {siteConfig.serviceAreas.map((area) => (
                 <li
                   key={area}

@@ -117,7 +117,7 @@ export function Process() {
         />
 
         <StaggerGroup
-          className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4"
+          className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4"
           stagger={0.07}
         >
           {steps.map((step, index) => (
@@ -226,7 +226,7 @@ export function Process() {
         </StaggerGroup>
 
         <Reveal delay={0.1}>
-          <p className="mt-9 text-center text-[0.9375rem] text-ink-500">
+          <p className="mt-8 text-[0.9375rem] text-ink-500">
             Typical residential solar runs{" "}
             <strong className="font-semibold text-ink-800">
               two to four weeks

@@ -16,7 +16,9 @@ import { Container, Eyebrow, SectionHeading } from "@/components/ui/Section";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Accordion } from "@/components/ui/Accordion";
+import { PanelDetail } from "@/components/products/PanelDetail";
 import { ProductCard } from "@/components/products/ProductCard";
+import { WishlistButton } from "@/components/products/WishlistButton";
 import { ComparisonTable, DataTable } from "@/components/products/SpecTable";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
@@ -63,6 +65,37 @@ export default async function ProductDetailPage({ params }: Props) {
   const detail = category ? getCategoryGuide(category.slug)?.detail : undefined;
   const categoryHref = `/products?category=${product.category}`;
   const categoryLabel = category?.label ?? "equipment";
+  const brand = category?.brands?.find((item) => item.name === product.brand);
+
+  const crumbs = [
+    { label: "Products", href: "/products" },
+    ...(category ? [{ label: category.label, href: categoryHref }] : []),
+    ...(brand
+      ? [{ label: brand.name, href: `${categoryHref}&brand=${brand.slug}` }]
+      : []),
+    { label: product.name, href: `/products/${product.id}` },
+  ];
+  const breadcrumbJsonLd = (
+    <BreadcrumbJsonLd
+      items={[
+        { name: "Home", href: "/" },
+        ...crumbs.map(({ label, href }) => ({ name: label, href })),
+      ]}
+    />
+  );
+
+  if (product.description) {
+    return (
+      <>
+        <PanelDetail
+          product={product}
+          description={product.description}
+          crumbs={crumbs}
+        />
+        {breadcrumbJsonLd}
+      </>
+    );
+  }
 
   // The labelled hero list: who it suits, the headline numbers, term and price.
   const keySpecs = [
@@ -77,17 +110,11 @@ export default async function ProductDetailPage({ params }: Props) {
   return (
     <>
       {/* Overview */}
-      <section className="relative isolate overflow-hidden bg-ink-50/60 pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36">
+      <section className="relative isolate overflow-hidden bg-ink-50/60 pb-12 pt-30 md:pb-16 md:pt-34 lg:pt-46">
         <Container>
           <Breadcrumbs
             tone="light"
-            items={[
-              { label: "Products", href: "/products" },
-              ...(category
-                ? [{ label: category.label, href: categoryHref }]
-                : []),
-              { label: product.name },
-            ]}
+            items={crumbs}
           />
 
           <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
@@ -101,14 +128,20 @@ export default async function ProductDetailPage({ params }: Props) {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-                {product.badge ? (
+                {product.outOfStock ? (
+                  <span className="absolute left-5 top-5 rounded-full bg-ink-950 px-3.5 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-white">
+                    Out of stock
+                  </span>
+                ) : product.badge ? (
                   <span className="absolute left-5 top-5 rounded-full bg-ink-950 px-3.5 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-white">
                     {product.badge}
                   </span>
                 ) : null}
-                <span className="absolute right-5 top-5 grid size-11 place-items-center rounded-2xl bg-white/90 text-brand-700 ring-1 ring-black/5 backdrop-blur-sm">
-                  <Icon name={product.icon} aria-hidden className="size-5" />
-                </span>
+                <WishlistButton
+                  id={product.id}
+                  name={product.name}
+                  className="absolute right-5 top-5"
+                />
               </div>
             </Reveal>
 
@@ -227,7 +260,7 @@ export default async function ProductDetailPage({ params }: Props) {
               />
             </Reveal>
 
-            <StaggerGroup className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <StaggerGroup className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <StaggerItem key={item.id} className="h-full">
                   <ProductCard product={item} />
@@ -241,7 +274,7 @@ export default async function ProductDetailPage({ params }: Props) {
       {/* About + comparison table */}
       <section className="section-y bg-ink-50/60">
         <Container>
-          <div className="mx-auto max-w-4xl">
+          <div>
             {detail ? (
               <Reveal>
                 <SectionHeading
@@ -252,7 +285,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 {detail.about.body.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="mt-5 text-[1.0625rem] leading-[1.75] text-ink-600"
+                    className="mt-4 max-w-4xl text-[1.0625rem] leading-[1.75] text-ink-600"
                   >
                     {paragraph}
                   </p>
@@ -260,7 +293,7 @@ export default async function ProductDetailPage({ params }: Props) {
               </Reveal>
             ) : null}
 
-            <Reveal className={detail ? "mt-16 block" : "block"}>
+            <Reveal className={detail ? "mt-10 block" : "block"}>
               <h2 className="font-display text-2xl font-bold leading-tight text-ink-950 sm:text-[1.75rem]">
                 Specifications compared
               </h2>
@@ -289,7 +322,7 @@ export default async function ProductDetailPage({ params }: Props) {
               />
             </Reveal>
 
-            <StaggerGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <StaggerGroup className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {detail.series.items.map((item, index) => (
                 <StaggerItem key={item.heading} className="h-full">
                   <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.06] p-6 transition-colors duration-500 hover:border-white/25 hover:bg-white/10">
@@ -322,7 +355,7 @@ export default async function ProductDetailPage({ params }: Props) {
       {detail?.pricing ? (
         <section className="section-y bg-white">
           <Container>
-            <div className="mx-auto max-w-4xl">
+            <div>
               <Reveal>
                 <SectionHeading
                   align="left"
@@ -342,7 +375,7 @@ export default async function ProductDetailPage({ params }: Props) {
               </Reveal>
 
               {detail.priceCards?.items.length ? (
-                <Reveal className="mt-12 block">
+                <Reveal className="mt-8 block">
                   {detail.priceCards.heading ? (
                     <h3 className="font-display text-lg font-bold text-ink-950">
                       {detail.priceCards.heading}
@@ -372,7 +405,7 @@ export default async function ProductDetailPage({ params }: Props) {
               ) : null}
 
               {detail.priceNotes?.map((group) => (
-                <Reveal key={group.heading} className="mt-12 block">
+                <Reveal key={group.heading} className="mt-8 block">
                   <h3 className="font-display text-xl font-bold text-ink-950">
                     {group.heading}
                   </h3>
@@ -409,7 +442,7 @@ export default async function ProductDetailPage({ params }: Props) {
               ))}
 
               {detail.tables?.map((table) => (
-                <Reveal key={table.heading} className="mt-16 block">
+                <Reveal key={table.heading} className="mt-10 block">
                   <h2 className="font-display text-2xl font-bold leading-tight text-ink-950 sm:text-[1.75rem]">
                     {table.heading}
                   </h2>
@@ -443,7 +476,7 @@ export default async function ProductDetailPage({ params }: Props) {
               />
             </Reveal>
 
-            <div className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
               {[
                 {
                   ...detail.pros,
@@ -510,7 +543,7 @@ export default async function ProductDetailPage({ params }: Props) {
               />
             </Reveal>
 
-            <StaggerGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <StaggerGroup className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {detail.why.points.map((point, index) => (
                 <StaggerItem key={point.heading} className="h-full">
                   <div className="h-full rounded-3xl border border-white/10 bg-white/[0.06] p-6 transition-colors duration-500 hover:border-white/25 hover:bg-white/10">
@@ -542,7 +575,7 @@ export default async function ProductDetailPage({ params }: Props) {
               />
             </Reveal>
 
-            <StaggerGroup className="mt-12 grid gap-5 sm:grid-cols-2">
+            <StaggerGroup className="mt-8 grid gap-5 sm:grid-cols-2">
               {detail.choose.points.map((point) => (
                 <StaggerItem key={point.heading} className="h-full">
                   <div className="flex h-full gap-4 rounded-3xl border border-ink-100 bg-ink-50/50 p-6 transition-colors duration-300 hover:border-brand-200 hover:bg-brand-50/40">
@@ -580,7 +613,7 @@ export default async function ProductDetailPage({ params }: Props) {
               />
             </Reveal>
 
-            <StaggerGroup className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <StaggerGroup className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {detail.factors.items.map((item, index) => (
                 <StaggerItem key={item.label} className="h-full">
                   <div className="h-full rounded-3xl border border-ink-100 bg-white p-5 transition-colors duration-300 hover:border-brand-200">
@@ -694,7 +727,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 description="What customers ask before they sign. If yours is not here, call us."
               />
             </Reveal>
-            <div className="mx-auto mt-12 max-w-3xl">
+            <div className="mt-8">
               <Accordion items={detail.faqs} />
             </div>
           </Container>
@@ -705,7 +738,7 @@ export default async function ProductDetailPage({ params }: Props) {
       {detail?.verdict ? (
         <section className="section-y bg-brand-950 text-white">
           <Container>
-            <div className="mx-auto max-w-3xl">
+            <div>
               <Reveal>
                 <SectionHeading
                   align="left"
@@ -716,7 +749,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 {detail.verdict.body.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="mt-5 text-[1.0625rem] leading-[1.75] text-brand-100/80"
+                    className="mt-4 max-w-4xl text-[1.0625rem] leading-[1.75] text-brand-100/80"
                   >
                     {paragraph}
                   </p>
@@ -746,7 +779,7 @@ export default async function ProductDetailPage({ params }: Props) {
               />
             </Reveal>
 
-            <StaggerGroup className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <StaggerGroup className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <StaggerItem key={item.id} className="h-full">
                   <ProductCard product={item} />
@@ -775,14 +808,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
       {detail?.faqs.length ? <FaqJsonLd items={detail.faqs} /> : null}
 
-      <BreadcrumbJsonLd
-        items={[
-          { name: "Home", href: "/" },
-          { name: "Products", href: "/products" },
-          ...(category ? [{ name: category.label, href: categoryHref }] : []),
-          { name: product.name, href: `/products/${product.id}` },
-        ]}
-      />
+      {breadcrumbJsonLd}
     </>
   );
 }

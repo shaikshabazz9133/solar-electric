@@ -69,14 +69,21 @@ function validate(values: Values): Errors {
 
 export function ContactForm({
   defaultService,
+  defaultMessage,
+  heading = "Request a free quote",
+  intro = "Fixed price, clear scope, no obligation. Most quotes land within 48 hours.",
 }: {
   defaultService?: string;
+  defaultMessage?: string;
+  heading?: string;
+  intro?: string;
 }) {
   const formId = useId();
   const reduce = usePrefersReducedMotion();
   const [values, setValues] = useState<Values>({
     ...initial,
     service: defaultService ?? "",
+    message: defaultMessage ?? "",
   });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "sent">("idle");
@@ -172,11 +179,10 @@ export function ContactForm({
       className="rounded-4xl border border-ink-100 bg-white p-6 shadow-lift sm:p-8"
     >
       <h2 className="font-display text-xl font-bold text-ink-950 sm:text-2xl">
-        Request a free quote
+        {heading}
       </h2>
       <p className="mt-2 text-[0.9375rem] text-ink-600">
-        Fixed price, clear scope, no obligation. Most quotes land within 48
-        hours.
+        {intro}
       </p>
 
       <AnimatePresence>

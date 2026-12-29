@@ -7,11 +7,23 @@ import type { Product } from "@/lib/data/products";
  * sticky, which is what keeps a horizontally-scrolled row readable — you can
  * always see which spec you are looking at.
  */
-function TableShell({ children }: { children: React.ReactNode }) {
+function TableShell({
+  children,
+  compact = false,
+}: {
+  children: React.ReactNode;
+  /** Two-column tables fit a phone, so they wrap instead of scrolling. */
+  compact?: boolean;
+}) {
   return (
     <div className="relative -mx-4 mt-8 overflow-hidden sm:mx-0 sm:rounded-3xl sm:border sm:border-ink-100">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[38rem] border-collapse text-left">
+        <table
+          className={cn(
+            "w-full border-collapse text-left",
+            !compact && "min-w-[38rem]",
+          )}
+        >
           {children}
         </table>
       </div>
@@ -31,8 +43,10 @@ export function DataTable({
   columns: string[];
   rows: string[][];
 }) {
+  const compact = columns.length <= 2;
+
   return (
-    <TableShell>
+    <TableShell compact={compact}>
       <thead>
         <tr>
           {columns.map((column, index) => (
@@ -62,7 +76,7 @@ export function DataTable({
                   bodyCell,
                   index === 0
                     ? "sticky left-0 z-10 bg-inherit font-display font-bold text-ink-950"
-                    : "whitespace-nowrap",
+                    : !compact && "whitespace-nowrap",
                 )}
               >
                 {cell}

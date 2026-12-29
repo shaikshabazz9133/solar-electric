@@ -24,7 +24,7 @@ export function ServicePricingTable({ block }: { block: ServicePricingBlock }) {
           description={block.intro}
         />
 
-        <Reveal className="mx-auto mt-12 max-w-4xl">
+        <Reveal className="mt-8">
           {/* `overflow-x-auto` is belt-and-braces: two columns fit any phone,
               but a long price string can never push the page sideways. */}
           <div className="overflow-x-auto overflow-y-hidden rounded-3xl border border-ink-100 bg-white shadow-soft">

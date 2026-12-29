@@ -1,8 +1,19 @@
+export type ProductBrand = {
+  slug: string;
+  /** Matches `Product.brand`. */
+  name: string;
+  intro: string;
+  /** Falls back to the name set as a wordmark when there is no logo file. */
+  logo?: { src: string; width: number; height: number };
+};
+
 export type ProductCategory = {
   slug: string;
   label: string;
   icon: string;
   blurb: string;
+  /** Manufacturers shown as a picker above the range. Omit for no picker. */
+  brands?: ProductBrand[];
   /** Artwork used by the category cards on /products. */
   image: string;
   /**
@@ -18,8 +29,14 @@ export type Product = {
   id: string;
   name: string;
   brand: string;
+  /** Manufacturer's model number, shown under the name. */
+  model?: string;
   category: string;
   tagline: string;
+  /** Short copy; its presence selects the short product page (PanelDetail). */
+  description?: string;
+  /** Supply-only price in cents, before GST. */
+  priceCents?: number;
   specs: { label: string; value: string }[];
   warranty: string;
   /**
@@ -36,12 +53,19 @@ export type Product = {
   accent: "blue" | "deep" | "red" | "slate";
   icon: string;
   /**
-   * Photograph for the card. These show the category of kit, not the exact SKU
-   * — the model names here are Eagle's own lines, so a stock shot of a
-   * specific competitor's hardware would be worse than a representative one.
-   * Swap for real product shots when the supplier supplies them.
+   * Photograph for the card. Solar panels use the real product shot; every
+   * other category shows representative kit, because those model names are
+   * Eagle's own lines.
    */
   image: string;
+  /** Dimension drawing, shown as the second gallery image. */
+  drawing?: string;
+  /** Manufacturer datasheet PDF behind the download button. */
+  datasheetUrl?: string;
+  /** Shows the "Out of stock" badge. Remove it when stock arrives. */
+  outOfStock?: boolean;
+  /** Product cut-out on white, so cards skip the photo-darkening gradient. */
+  cutout?: boolean;
 };
 
 export const productCategories: ProductCategory[] = [
@@ -50,6 +74,31 @@ export const productCategories: ProductCategory[] = [
     label: "Solar Panels",
     icon: "sun",
     blurb: "Tier-1 modules with 25-year performance guarantees.",
+    brands: [
+      {
+        slug: "jinko",
+        name: "Jinko",
+        intro: "Tiger Neo N-type TOPCon panels with dual glass, in 475W full black and 510W black frame.",
+        logo: { src: "/images/brands/jinko.webp", width: 480, height: 160 },
+      },
+      {
+        slug: "trina",
+        name: "Trina",
+        intro: "Vertex S+ N-type i-TOPCon dual-glass panels, sized for residential rooftops.",
+        logo: { src: "/images/brands/trina.webp", width: 722, height: 160 },
+      },
+      {
+        slug: "aiko",
+        name: "AIKO",
+        intro: "Neostar all-black panels built on N-type ABC back-contact cells, up to 24.5% efficient.",
+        logo: { src: "/images/brands/aiko.webp", width: 609, height: 160 },
+      },
+      {
+        slug: "tongwei",
+        name: "Tongwei",
+        intro: "N-type TNC dual-glass panels with a black frame and 23.8% module efficiency.",
+      },
+    ],
     image: "/images/products/solar-panels-1.jpg",
     gallery: [
       { src: "/images/products/solar-panels-1.jpg", caption: "Array laid out to the shade model" },
@@ -146,93 +195,241 @@ export const productCategories: ProductCategory[] = [
 export const products: Product[] = [
   // ---- Solar panels ----
   {
-    id: "np-440",
-    name: "NorthPeak 440 Bifacial",
-    brand: "NorthPeak",
+    id: "tongwei-475",
+    name: "Tongwei 475W",
+    model: "TW-MNH-48HW475W",
+    brand: "Tongwei",
     category: "solar-panels",
-    tagline: "Bifacial N-type module with class-leading low-light yield.",
+    tagline: "N-type dual-glass panel with a black frame.",
+    description:
+      "The Tongwei TW-MNH-48HW475W is a 475W mono-facial panel built on N-type TNC half-cells. Toughened glass front and back protects the cells, and the black anodised frame keeps the array looking tidy on the roof.",
+    priceCents: 10450,
     specs: [
-      { label: "Output", value: "440 W" },
-      { label: "Efficiency", value: "22.6%" },
-      { label: "Temp. coefficient", value: "-0.29%/°C" },
+      { label: "Output", value: "475 W" },
+      { label: "Efficiency", value: "23.8%" },
+      { label: "Temp. coefficient", value: "-0.28%/°C" },
+      { label: "Cell type", value: "N-type TNC" },
+    ],
+    warranty: "15-year product · 30-year performance",
+    datasheet: [
+      { label: "Cell arrangement", value: "96 half-cells" },
+      { label: "Open circuit voltage (Voc)", value: "36.70 V" },
+      { label: "Max power voltage (Vmp)", value: "31.65 V" },
+      { label: "Short circuit current (Isc)", value: "16.01 A" },
+      { label: "Max power current (Imp)", value: "15.01 A" },
+      { label: "Dimensions", value: "1762 × 1134 × 30 mm" },
+      { label: "Weight", value: "21.9 kg" },
+      { label: "Glass", value: "Dual glass (1.6 mm front / 1.6 mm back)" },
+      { label: "Frame", value: "Black anodised aluminium" },
+      { label: "Connector", value: "TW-PVCON-01 or Stäubli MC4-EVO2" },
+      { label: "Max static load", value: "5400 Pa front / 2400 Pa rear" },
+    ],
+    bestFor: "Standard residential roofs on a budget",
+    accent: "blue",
+    icon: "sun",
+    image: "/images/products/panels/tongwei-475w.webp",
+    cutout: true,
+    outOfStock: true,
+    drawing: "/images/products/panels/tongwei-475w-drawing.webp",
+    datasheetUrl:
+      "/datasheets/tongwei-twmnh-48hw-440-475w.pdf",
+  },
+  {
+    id: "jinko-510",
+    name: "JINKO 510W JKM510N-51QL6-DV N-Type TOPCon Black Frame",
+    brand: "Jinko",
+    category: "solar-panels",
+    tagline: "Tiger Neo III dual-glass panel with a black frame.",
+    description:
+      "The JinkoSolar JKM510N-51QL6-DV is a high-efficiency 510W solar panel from the Tiger Neo III series. This panel features advanced N-type TOPCon technology, optimising low-light response, heat tolerance and long-term performance stability. It features a robust dual-glass build paired with a black anodised aluminium frame.",
+    priceCents: 12750,
+    specs: [
+      { label: "Output", value: "510 W" },
+      { label: "Efficiency", value: "23.6%" },
+      { label: "Temp. coefficient", value: "-0.26%/°C" },
       { label: "Cell type", value: "N-type TOPCon" },
     ],
     warranty: "25-year product · 30-year performance",
     datasheet: [
-      { label: "Dimensions", value: "1762 × 1134 × 30 mm" },
-      { label: "Weight", value: "21.5 kg" },
-      { label: "Cells", value: "144 half-cut" },
-      { label: "Power tolerance", value: "0 / +5 W" },
-      { label: "Annual degradation", value: "0.40%" },
-      { label: "Wind / snow load", value: "2400 / 5400 Pa" },
-      { label: "Connector", value: "MC4-compatible" },
-      { label: "Bifacial gain", value: "Up to 10%" },
+      { label: "Cell arrangement", value: "204 half-cells" },
+      { label: "Open circuit voltage (Voc)", value: "38.94 V" },
+      { label: "Max power voltage (Vmp)", value: "33.21 V" },
+      { label: "Short circuit current (Isc)", value: "15.90 A" },
+      { label: "Max power current (Imp)", value: "15.36 A" },
+      { label: "Dimensions", value: "1906 × 1134 × 30 mm" },
+      { label: "Weight", value: "23.0 kg" },
+      { label: "Glass", value: "Dual glass (1.6 mm front / 1.6 mm back)" },
+      { label: "Frame", value: "Black anodised aluminium" },
+      { label: "Connector", value: "Genuine MC4-EVO2" },
     ],
-    bestFor: "Standard residential roofs with room to spread out",
-    priceRange: "$1.58 – $2.15 per watt installed",
-    badge: "Best seller",
-    accent: "blue",
+    bestFor: "Roofs with room for a longer, higher-output panel",
+    accent: "deep",
     icon: "sun",
-    image: "/images/products/solar-panels-1.jpg",
+    image: "/images/products/panels/jinko-510w.webp",
+    cutout: true,
+    outOfStock: true,
+    drawing: "/images/products/panels/dimensions-1906.webp",
+    datasheetUrl:
+      "https://solarproof.com.au/datasheets/panel_datasheet_JKM480-515N-51QL6-DV-F2C1-OC.pdf",
   },
   {
-    id: "np-410",
-    name: "NorthPeak 410 All-Black",
-    brand: "NorthPeak",
+    id: "aiko-485",
+    name: "AIKO 485W Full Black",
+    model: "AIKO-A485-MCE54Mb",
+    brand: "AIKO",
     category: "solar-panels",
-    tagline: "Full-black aesthetic for street-facing roof planes.",
+    tagline: "Full-black panel with N-type ABC back-contact cells.",
+    description:
+      "The AIKO 485W Full Black uses N-type ABC cells, which move the electrical contacts to the back so nothing shades the front. It is designed for partial-shading optimisation, micro-crack resistance and a clean all-black finish.",
+    priceCents: 16005,
     specs: [
-      { label: "Output", value: "410 W" },
-      { label: "Efficiency", value: "21.3%" },
-      { label: "Temp. coefficient", value: "-0.30%/°C" },
-      { label: "Cell type", value: "Mono PERC" },
-    ],
-    warranty: "25-year product · 25-year performance",
-    datasheet: [
-      { label: "Dimensions", value: "1722 × 1134 × 30 mm" },
-      { label: "Weight", value: "20.8 kg" },
-      { label: "Cells", value: "132 half-cut" },
-      { label: "Power tolerance", value: "0 / +5 W" },
-      { label: "Annual degradation", value: "0.55%" },
-      { label: "Wind / snow load", value: "2400 / 5400 Pa" },
-      { label: "Connector", value: "MC4-compatible" },
-      { label: "Bifacial gain", value: "Not bifacial" },
-    ],
-    bestFor: "Street-facing and HOA-sensitive roof planes",
-    priceRange: "$1.53 – $1.95 per watt installed",
-    accent: "slate",
-    icon: "sun",
-    image: "/images/products/solar-panels-2.jpg",
-  },
-  {
-    id: "sv-460",
-    name: "SolVista 460 HJT",
-    brand: "SolVista",
-    category: "solar-panels",
-    tagline: "Heterojunction cells for the highest yield per square foot.",
-    specs: [
-      { label: "Output", value: "460 W" },
-      { label: "Efficiency", value: "23.4%" },
-      { label: "Temp. coefficient", value: "-0.24%/°C" },
-      { label: "Cell type", value: "HJT" },
+      { label: "Output", value: "485 W" },
+      { label: "Efficiency", value: "24.3%" },
+      { label: "Temp. coefficient", value: "-0.26%/°C" },
+      { label: "Cell type", value: "N-type ABC" },
     ],
     warranty: "30-year product · 30-year performance",
     datasheet: [
+      { label: "Cell arrangement", value: "108 half-cells" },
+      { label: "Open circuit voltage (Voc)", value: "41.00 V" },
+      { label: "Max power voltage (Vmp)", value: "34.60 V" },
+      { label: "Short circuit current (Isc)", value: "14.84 A" },
+      { label: "Max power current (Imp)", value: "14.02 A" },
       { label: "Dimensions", value: "1762 × 1134 × 30 mm" },
-      { label: "Weight", value: "22.1 kg" },
-      { label: "Cells", value: "132 half-cut" },
-      { label: "Power tolerance", value: "0 / +5 W" },
-      { label: "Annual degradation", value: "0.25%" },
-      { label: "Wind / snow load", value: "2400 / 5400 Pa" },
-      { label: "Connector", value: "MC4-compatible" },
-      { label: "Bifacial gain", value: "Up to 12%" },
+      { label: "Weight", value: "21.1 kg" },
+      { label: "Glass", value: "3.2 mm tempered glass, black backsheet" },
+      { label: "Frame", value: "Black anodised aluminium" },
+      { label: "Connector", value: "MC4" },
+      { label: "Max static load", value: "5400 Pa front / 2400 Pa rear" },
     ],
-    bestFor: "Small or complex roofs where every square foot counts",
-    priceRange: "$1.73 – $2.15 per watt installed",
-    badge: "Premium",
+    bestFor: "Street-facing roofs where looks matter",
+    accent: "slate",
+    icon: "sun",
+    image: "/images/products/panels/aiko-485w.webp",
+    cutout: true,
+    outOfStock: true,
+    drawing: "/images/products/panels/dimensions-1762.webp",
+    datasheetUrl:
+      "/datasheets/aiko-mce54mb-480-495w.pdf",
+  },
+  {
+    id: "aiko-490",
+    name: "AIKO 490W",
+    model: "AIKO-A490-MCE54Mb · IEC 61215-2021",
+    brand: "AIKO",
+    category: "solar-panels",
+    tagline: "The most efficient panel in our range, in all black.",
+    description:
+      "The AIKO 490W Neostar 3S is an all-black panel for homes that want strong output, clean looks and long-term reliability. Its N-type ABC cells give higher efficiency and better shade performance than standard P-type panels.",
+    priceCents: 16170,
+    specs: [
+      { label: "Output", value: "490 W" },
+      { label: "Efficiency", value: "24.5%" },
+      { label: "Temp. coefficient", value: "-0.26%/°C" },
+      { label: "Cell type", value: "N-type ABC" },
+    ],
+    warranty: "30-year product · 30-year performance",
+    datasheet: [
+      { label: "Cell arrangement", value: "108 half-cells" },
+      { label: "Open circuit voltage (Voc)", value: "41.10 V" },
+      { label: "Max power voltage (Vmp)", value: "34.70 V" },
+      { label: "Short circuit current (Isc)", value: "14.88 A" },
+      { label: "Max power current (Imp)", value: "14.13 A" },
+      { label: "Dimensions", value: "1762 × 1134 × 30 mm" },
+      { label: "Weight", value: "21.1 kg" },
+      { label: "Glass", value: "3.2 mm tempered glass, black backsheet" },
+      { label: "Frame", value: "Black anodised aluminium" },
+      { label: "Connector", value: "MC4" },
+      { label: "Max static load", value: "5400 Pa front / 2400 Pa rear" },
+    ],
+    bestFor: "Small or complex roofs where every panel counts",
     accent: "deep",
     icon: "sun",
-    image: "/images/products/solar-panels-3.jpg",
+    image: "/images/products/panels/aiko-490w-black-clean.webp",
+    cutout: true,
+    outOfStock: true,
+    drawing: "/images/products/panels/dimensions-1762.webp",
+    datasheetUrl:
+      "/datasheets/aiko-mce54mb-480-495w.pdf",
+  },
+  {
+    id: "trina-475",
+    name: "TRINA 475W TSM-475NEG9RH.28 (IEC 61215-2021)",
+    brand: "Trina",
+    category: "solar-panels",
+    tagline: "Vertex S+ dual-glass panel, light enough for easy handling.",
+    description:
+      "The Trina TSM-475NEG9RH.28 is a 475W Vertex S+ panel using N-type i-TOPCon Ultra cells. The light dual-glass build is less prone to micro-cracks, and it is compatible with mainstream inverters and mounting systems. Trina offers product cover of up to 25 years.",
+    priceCents: 11400,
+    specs: [
+      { label: "Output", value: "475 W" },
+      { label: "Efficiency", value: "23.8%" },
+      { label: "Temp. coefficient", value: "-0.29%/°C" },
+      { label: "Cell type", value: "N-type i-TOPCon" },
+    ],
+    warranty: "15-year product · 30-year performance",
+    datasheet: [
+      { label: "Cell arrangement", value: "96 half-cells" },
+      { label: "Open circuit voltage (Voc)", value: "37.00 V" },
+      { label: "Max power voltage (Vmp)", value: "31.65 V" },
+      { label: "Short circuit current (Isc)", value: "15.97 A" },
+      { label: "Max power current (Imp)", value: "15.01 A" },
+      { label: "Dimensions", value: "1762 × 1134 × 30 mm" },
+      { label: "Weight", value: "21.0 kg" },
+      { label: "Glass", value: "Dual glass (1.6 mm front / 1.6 mm back)" },
+      { label: "Frame", value: "Black anodised aluminium" },
+      { label: "Connector", value: "MC4-EVO2" },
+      { label: "Max static load", value: "5400 Pa front / 4000 Pa rear" },
+    ],
+    bestFor: "Standard residential and small commercial rooftops",
+    accent: "blue",
+    icon: "sun",
+    image: "/images/products/panels/trina-475w.webp",
+    cutout: true,
+    outOfStock: true,
+    drawing: "/images/products/panels/dimensions-1762.webp",
+    datasheetUrl:
+      "https://www-cdn.trinasolar.com/wwwstorage/sites/3/NEG9RH.28.pdf",
+  },
+  {
+    id: "jinko-475",
+    name: "JINKO 475W Full Black",
+    model: "JINKO JKM475N-48QL6-DB",
+    brand: "Jinko",
+    category: "solar-panels",
+    tagline: "All-black Tiger Neo panel with dual glass.",
+    description:
+      "The Jinko JKM475N-48QL6-DB is an all-black mono-facial panel with dual glass. Its N-type TOPCon cells are tuned for heat tolerance and low-light output, and resist the early degradation that affects older cell types.",
+    priceCents: 13063,
+    specs: [
+      { label: "Output", value: "475 W" },
+      { label: "Efficiency", value: "23.8%" },
+      { label: "Temp. coefficient", value: "-0.26%/°C" },
+      { label: "Cell type", value: "N-type TOPCon" },
+    ],
+    warranty: "25-year product · 30-year performance",
+    datasheet: [
+      { label: "Cell arrangement", value: "192 half-cells" },
+      { label: "Open circuit voltage (Voc)", value: "36.44 V" },
+      { label: "Max power voltage (Vmp)", value: "31.13 V" },
+      { label: "Short circuit current (Isc)", value: "15.85 A" },
+      { label: "Max power current (Imp)", value: "15.26 A" },
+      { label: "Dimensions", value: "1762 × 1134 × 30 mm" },
+      { label: "Weight", value: "21.5 kg" },
+      { label: "Glass", value: "Dual glass (1.6 mm front / 1.6 mm back)" },
+      { label: "Frame", value: "Black anodised aluminium" },
+      { label: "Connector", value: "Jinko or Stäubli MC4-EVO2A" },
+      { label: "Max static load", value: "5400 Pa front / 2400 Pa rear" },
+    ],
+    bestFor: "Street-facing roofs that want dual-glass durability",
+    accent: "slate",
+    icon: "sun",
+    image: "/images/products/panels/jinko-475w-full-black.webp",
+    cutout: true,
+    outOfStock: true,
+    drawing: "/images/products/panels/dimensions-1762.webp",
+    datasheetUrl:
+      "/datasheets/jinko-48ql6-db-460-485w.pdf",
   },
 
   // ---- Inverters ----
@@ -912,4 +1109,22 @@ export function getRelatedProducts(product: Product, limit = 3) {
   return products
     .filter((item) => item.category === product.category && item.id !== product.id)
     .slice(0, limit);
+}
+
+/** Panel prices are kept in the data but hidden. Set to `true` to show them. */
+const SHOW_PRODUCT_PRICES: boolean = false;
+
+/** Supply-only price before and after 10% GST, or null while prices are hidden. */
+export function getProductPrice(product: Product) {
+  if (!SHOW_PRODUCT_PRICES || product.priceCents === undefined) return null;
+  const format = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+  return {
+    exGst: format(product.priceCents),
+    incGst: format(Math.round((product.priceCents * 11) / 10)),
+  };
+}
+
+/** Contact form, pre-filled with a back-in-stock request for this product. */
+export function getNotifyHref(product: Product) {
+  return `/contact?product=${product.id}&topic=notify#quote`;
 }

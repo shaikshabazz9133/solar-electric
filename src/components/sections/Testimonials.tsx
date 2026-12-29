@@ -15,7 +15,7 @@ export function Testimonials() {
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid-ink opacity-60" />
 
       <Container className="relative">
-        <div className="flex flex-col items-center text-center">
+        <div className="flex flex-col items-start">
           <Reveal>
             <Eyebrow>Client reviews</Eyebrow>
           </Reveal>
@@ -26,7 +26,7 @@ export function Testimonials() {
             the `min-w-0` the fixed-width cards set the flex item's automatic
             minimum, the row grows past the page, and the rail never scrolls
             because it is never narrower than its own contents. */}
-        <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-10">
+        <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
           {/* Score card */}
           <Reveal delay={0.1} className="lg:w-72 lg:shrink-0">
             <div className="flex h-full items-center gap-5 rounded-3xl border border-ink-100 bg-white p-6 shadow-soft lg:flex-col lg:items-start lg:gap-4">
@@ -50,7 +50,7 @@ export function Testimonials() {
 
           {/* Rail — swipe on touch, trackpad or shift-scroll on desktop. No
               controls: the scrollbar is hidden and the arrows are gone. */}
-          <div className="no-scrollbar min-w-0 flex-1 snap-x snap-mandatory overflow-x-auto py-6">
+          <div className="no-scrollbar min-w-0 flex-1 snap-x snap-mandatory overflow-x-auto py-4">
             <StaggerGroup className="flex gap-5" stagger={0.08}>
               {testimonials.map((item) => (
                 <StaggerItem

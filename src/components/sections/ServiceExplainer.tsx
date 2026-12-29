@@ -14,9 +14,7 @@ import type { ServiceExplainerBlock } from "@/lib/data/services";
  */
 export function ServiceExplainer({ block }: { block: ServiceExplainerBlock }) {
   return (
-    // No top padding: the process band above is also white and already ends
-    // with a full `section-y` gap, so a second one just opens a void.
-    <section className="bg-white pb-18 pt-2 sm:pb-24 lg:pb-30">
+    <section className="section-y bg-white">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>

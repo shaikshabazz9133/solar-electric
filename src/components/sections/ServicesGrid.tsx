@@ -116,7 +116,7 @@ export function ServicesGrid() {
 
         {/* Three columns takes the nine service lines exactly — no orphan card
             stranded on a final row. */}
-        <StaggerGroup className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerGroup className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
             <StaggerItem key={service.slug} className="h-full" lift>
               <Tilt className="h-full" max={5} scale={1.015}>

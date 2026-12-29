@@ -80,7 +80,7 @@ export function SavingsCalculator() {
   return (
     <section
       id="savings"
-      className="relative isolate overflow-hidden bg-brand-950 py-20 sm:py-24 lg:py-28"
+      className="relative isolate overflow-hidden bg-brand-950 section-y"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid-drift absolute inset-0 opacity-60" />

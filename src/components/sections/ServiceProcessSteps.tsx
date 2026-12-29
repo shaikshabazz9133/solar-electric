@@ -26,7 +26,7 @@ export function ServiceProcessSteps({ block }: { block: ServiceProcessBlock }) {
         {/* Standfirst. The rule on the left ties it to the banner above rather
             than letting it read as an orphaned paragraph. */}
         <Reveal>
-          <div className="mx-auto max-w-3xl border-l-2 border-brand-200 pl-6 sm:pl-8">
+          <div className="max-w-3xl border-l-2 border-brand-200 pl-6 sm:pl-8">
             {block.intro.map((paragraph) => (
               <p
                 key={paragraph}
@@ -39,7 +39,7 @@ export function ServiceProcessSteps({ block }: { block: ServiceProcessBlock }) {
         </Reveal>
 
         <SectionHeading
-          className="mt-16 sm:mt-20"
+          className="mt-10"
           eyebrow={block.eyebrow}
           title={
             <>
@@ -50,7 +50,7 @@ export function ServiceProcessSteps({ block }: { block: ServiceProcessBlock }) {
           description={block.description}
         />
 
-        <StaggerGroup className="mt-12 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-12">
+        <StaggerGroup className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {block.steps.map((step, index) => {
             const wash = washAt(index);
 

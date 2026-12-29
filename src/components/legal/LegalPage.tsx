@@ -27,7 +27,7 @@ export function LegalPage({
 
       <section className="section-y bg-white">
         <Container>
-          <div className="mx-auto max-w-3xl">
+          <div className="max-w-3xl">
             <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-ink-500">
               Last updated {updated}
             </p>
