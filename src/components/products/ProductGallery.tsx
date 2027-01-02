@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { MagnifierImage } from "@/components/products/MagnifierImage";
+import { ZoomImage } from "@/components/products/ZoomImage";
 import { cn } from "@/lib/utils";
 
 export type GalleryImage = { src: string; alt: string };
@@ -12,8 +12,8 @@ const arrow =
   "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white text-ink-800 shadow-soft ring-1 ring-ink-200 transition-colors hover:bg-brand-50 hover:text-brand-700";
 
 /**
- * Product photos: hover for a magnifying glass, click for a large pop-up that
- * magnifies too (and works under a finger). `children` overlay the main photo.
+ * Product photos: hover to zoom inside the frame, click for a large pop-up that
+ * zooms on a click or tap. `children` overlay the main photo.
  */
 export function ProductGallery({
   images,
@@ -64,7 +64,7 @@ export function ProductGallery({
 
   return (
     <div>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-4xl border border-ink-100 bg-white shadow-soft">
+      <div className="group relative aspect-[4/3] overflow-hidden rounded-4xl border border-ink-100 bg-white shadow-soft">
         {/* All frames stay mounted so switching never flashes an empty box. */}
         {images.map((image, index) => (
           <button
@@ -79,11 +79,12 @@ export function ProductGallery({
               index === active ? "opacity-100" : "pointer-events-none opacity-0",
             )}
           >
-            <MagnifierImage
+            <ZoomImage
               src={image.src}
               alt=""
+              mode="hover"
               priority={index === 0}
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="100vw"
             />
           </button>
         ))}
@@ -91,14 +92,14 @@ export function ProductGallery({
         {children}
         {arrows}
 
-        <span className="pointer-events-none absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[0.8125rem] font-semibold text-ink-700 ring-1 ring-ink-200">
+        <span className="pointer-events-none absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[0.8125rem] font-semibold text-ink-700 ring-1 ring-ink-200 transition-opacity duration-300 group-has-data-[zoomed=true]:opacity-0">
           <ZoomIn aria-hidden className="size-4 text-brand-700" />
           Click to enlarge
         </span>
         {many ? (
           <span
             aria-live="polite"
-            className="pointer-events-none absolute bottom-4 right-4 rounded-full bg-white px-3 py-1 text-[0.8125rem] font-semibold text-ink-700 ring-1 ring-ink-200"
+            className="pointer-events-none absolute bottom-4 right-4 rounded-full bg-white px-3 py-1 text-[0.8125rem] font-semibold text-ink-700 ring-1 ring-ink-200 transition-opacity duration-300 group-has-data-[zoomed=true]:opacity-0"
           >
             {active + 1} / {images.length}
           </span>
@@ -147,14 +148,12 @@ export function ProductGallery({
       >
         {open ? (
           <div className="relative aspect-[4/3]">
-            <MagnifierImage
+            <ZoomImage
               key={images[active].src}
               src={images[active].src}
               alt={images[active].alt}
-              lens={230}
-              touch
-              sizes="94vw"
-              className="cursor-crosshair"
+              mode="tap"
+              sizes="100vw"
             />
             {arrows}
             <button
