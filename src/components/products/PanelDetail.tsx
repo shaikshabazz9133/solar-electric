@@ -35,6 +35,10 @@ export function PanelDetail({
   const price = getProductPrice(product);
   const images = [
     { src: product.image, alt: product.name },
+    ...(product.gallery ?? []).map((src, index) => ({
+      src,
+      alt: `${product.name}, photo ${index + 2}`,
+    })),
     ...(product.drawing
       ? [{ src: product.drawing, alt: `${product.name} dimensions` }]
       : []),
@@ -43,7 +47,36 @@ export function PanelDetail({
   const rows = [...product.specs, ...(product.datasheet ?? [])];
   const highlights = [
     ["Output", "Maximum power"],
+    ["AC output", "Rated output"],
+    ["Usable capacity", "Usable capacity"],
+    ["Total capacity", "Total capacity"],
+    ["Works with", "Works with"],
+    ["Includes", "Includes"],
+    ["Type", "Type"],
+    ["Tank size", "Tank size"],
+    ["Hot water flow", "Hot water flow"],
+    ["Gas type", "Gas type"],
+    ["Energy rating", "Energy rating"],
+    ["Maximum power", "Maximum power"],
+    ["Water temperature", "Water temperature"],
+    ["Booster element", "Booster element"],
+    ["Works in", "Works in air temperatures"],
+    ["Noise", "Noise"],
+    ["Refrigerant", "Refrigerant"],
+    ["Battery type", "Battery type"],
+    ["Expandable", "Expandable"],
+    ["Depth of discharge", "Depth of discharge"],
+    ["Charging temperature", "Charging temperature"],
+    ["Charging power", "Charging power"],
     ["Efficiency", "Maximum efficiency"],
+    ["Phases", "Power supply"],
+    ["MPPT trackers", "Solar trackers (MPPT)"],
+    ["Max solar input", "Maximum solar input"],
+    ["Battery ready", "Battery ready"],
+    ["Connector", "Connector"],
+    ["Start charging by", "Start charging by"],
+    ["Connectivity", "Connectivity"],
+    ["Weather rating", "Weather rating"],
     ["Cell type", "Cell type"],
     ["Glass", "Glass"],
     ["Frame", "Frame"],

@@ -12,6 +12,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import {
   getProductCatalogue,
   getProductsByCategory,
+  isListedUnder,
   productCategories,
 } from "@/lib/data/products";
 import { getCategoryGuide } from "@/lib/data/productGuides";
@@ -24,34 +25,43 @@ export const metadata: Metadata = {
 };
 
 type Props = {
-  searchParams: Promise<{ category?: string; brand?: string }>;
+  searchParams: Promise<{ category?: string; brand?: string; page?: string }>;
 };
 
 /** Streams behind a Suspense boundary so the skeleton grid is real, not staged. */
 async function Range({
   category,
   brand,
+  page,
+  href,
 }: {
   category: string;
   brand?: string;
+  page: number;
+  href: string;
 }) {
   const catalogue = await getProductCatalogue();
   const products = catalogue.filter(
     (product) =>
       (category === "all" || product.category === category) &&
-      (!brand || product.brand === brand),
+      (!brand || isListedUnder(product, brand)),
   );
 
-  return <ProductRange products={products} />;
+  return <ProductRange products={products} page={page} href={href} />;
 }
 
 export default async function ProductsPage({ searchParams }: Props) {
-  const { category, brand } = await searchParams;
+  const { category, brand, page } = await searchParams;
   const known = productCategories.find((item) => item.slug === category);
   const activeCategory = known?.slug ?? "all";
   const guide = known ? getCategoryGuide(known.slug) : undefined;
   const activeBrand = known?.brands?.find((item) => item.slug === brand);
   const categoryHref = `/products?category=${known?.slug}`;
+  const rangeHref = activeBrand
+    ? `${categoryHref}&brand=${activeBrand.slug}`
+    : known
+      ? categoryHref
+      : "/products";
 
   return (
     <>
@@ -111,7 +121,12 @@ export default async function ProductsPage({ searchParams }: Props) {
 
           <div className="mt-8">
             <Suspense fallback={<ProductGridSkeleton count={6} />}>
-              <Range category={activeCategory} brand={activeBrand?.name} />
+              <Range
+                category={activeCategory}
+                brand={activeBrand?.name}
+                page={Number.parseInt(page ?? "", 10) || 1}
+                href={rangeHref}
+              />
             </Suspense>
           </div>
         </Container>

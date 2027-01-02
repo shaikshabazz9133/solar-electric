@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandRail } from "@/components/products/BrandRail";
 import { Icon } from "@/lib/icons";
-import type { Product, ProductCategory } from "@/lib/data/products";
+import {
+  isListedUnder,
+  type Product,
+  type ProductCategory,
+} from "@/lib/data/products";
 import { cn } from "@/lib/utils";
-
-/** "All" plus four brands fill one row; any more and the row slides. */
-const TILES_PER_ROW = 5;
 
 /**
  * Manufacturer tiles above a category's range. Plain links rather than client
@@ -46,7 +47,8 @@ export function BrandPicker({
       key: brand.slug,
       label: brand.name,
       href: `${base}&brand=${brand.slug}`,
-      count: products.filter((product) => product.brand === brand.name).length,
+      count: products.filter((product) => isListedUnder(product, brand.name))
+        .length,
       active: brand.slug === activeBrand,
       face: brand.logo ? (
         <Image
@@ -54,18 +56,21 @@ export function BrandPicker({
           alt=""
           width={brand.logo.width}
           height={brand.logo.height}
-          className="h-9 w-auto max-w-[8rem] object-contain"
+          className="h-9 w-auto max-w-[min(100%,8rem)] object-contain"
         />
       ) : (
-        <span className="font-display text-xl font-extrabold tracking-tight text-ink-950">
+        <span
+          className={cn(
+            "line-clamp-2 text-center font-display leading-5 font-extrabold tracking-tight wrap-anywhere text-ink-950",
+            brand.name.length > 9 ? "text-base" : "text-xl leading-7",
+          )}
+        >
           {brand.name}
         </span>
       ),
     })),
   ];
 
-  // A sliding row clips tall shadows, so its tiles use the shallower one.
-  const slides = tiles.length > TILES_PER_ROW;
   const items = tiles.map((tile) => (
     <li key={tile.key}>
       <Link
@@ -74,13 +79,13 @@ export function BrandPicker({
         aria-current={tile.active ? "page" : undefined}
         aria-label={`${tile.label}, ${tile.count} ${tile.count === 1 ? "product" : "products"}`}
         className={cn(
-          "flex h-full flex-col items-center justify-center gap-3 rounded-3xl border bg-white px-4 py-5 transition-all duration-300",
+          "flex h-full flex-col items-center justify-center gap-3 rounded-3xl border bg-white px-3 py-5 transition-all duration-300",
           tile.active
-            ? cn("border-brand-600 ring-1 ring-brand-600", slides ? "shadow-soft" : "shadow-lift")
-            : cn("border-ink-100 hover:-translate-y-1 hover:border-brand-200", slides ? "hover:shadow-soft" : "hover:shadow-lift"),
+            ? "border-brand-600 shadow-soft ring-1 ring-brand-600"
+            : "border-ink-100 hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft",
         )}
       >
-        <span className="flex h-10 items-center justify-center">
+        <span className="flex h-10 w-full items-center justify-center">
           {tile.face}
         </span>
         <span
@@ -99,13 +104,7 @@ export function BrandPicker({
 
   return (
     <nav aria-label={`${category.label} by brand`}>
-      {slides ? (
-        <BrandRail active={activeBrand ?? "all"}>{items}</BrandRail>
-      ) : (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-          {items}
-        </ul>
-      )}
+      <BrandRail active={activeBrand ?? "all"}>{items}</BrandRail>
     </nav>
   );
 }

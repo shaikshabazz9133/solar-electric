@@ -60,3 +60,39 @@ with the supplier or manufacturers before the site goes live.
 `panels/dimensions-*.webp` are our own drawings, made from the datasheet sizes.
 `tongwei-475w-drawing.webp` is from solarwarehouses.com.au. The PDFs in
 `public/datasheets` are the manufacturers' own datasheets.
+
+## Inverter product shots and brand logos
+
+`inverter-cutouts/*.webp` and the Sungrow, GoodWe, Sigenergy and FoxESS logos in
+`../brands` are manufacturer images for the inverters listed on
+`/products?category=inverters`, taken from solarwarehouses.com.au. They are
+**not** openly licensed: confirm permission before the site goes live.
+
+Three models use the plain photo of their own series, because the supplier only
+shows them in a room scene or beside other products: Sigenergy EC 8.0 SP, GoodWe
+GW10K-ETA-G20 and GoodWe GW15K-ETA-G20.
+
+## EV charger product shots
+
+`ev-cutouts/*.webp` are manufacturer images for the chargers listed on
+`/products?category=ev-chargers`, taken from solarwarehouses.com.au. They are
+**not** openly licensed: confirm permission before the site goes live.
+
+## Battery product shots
+
+`battery-cutouts/*.webp` are manufacturer images for the products listed on
+`/products?category=battery-storage`, taken from solarwarehouses.com.au, except
+`foxess-cq7.webp`, which is from the FoxESS CQ7 datasheet. They are **not**
+openly licensed: confirm permission before the site goes live.
+
+## Hot water heat pump product shots and brand logos
+
+`heat-pump-cutouts/*.webp` and the Haier, Midea, Reclaim, Rinnai and Stiebel
+Eltron logos in `../brands` are manufacturer images for the products listed on
+`/products?category=heat-pump`, taken from solarwarehouses.com.au. They are
+**not** openly licensed: confirm permission before the site goes live.
+
+The supplier shows the same studio photo for the SHP-O 201 and the taller
+SHP-O 301. The second SHP-O 201 photo shows its real height. The Midea and
+Rinnai datasheets are the makers' own brochures, saved as page images to keep
+the downloads small.

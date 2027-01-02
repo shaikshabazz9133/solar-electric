@@ -1,3 +1,8 @@
+import { batteries, batteryBrands } from "./batteries";
+import { evChargerBrands, evChargers } from "./evChargers";
+import { heatPumpBrands, heatPumps } from "./heatPumps";
+import { inverterBrands, inverters } from "./inverters";
+
 export type ProductBrand = {
   slug: string;
   /** Matches `Product.brand`. */
@@ -29,7 +34,9 @@ export type Product = {
   id: string;
   name: string;
   brand: string;
-  /** Manufacturer's model number, shown under the name. */
+  /** A second brand tile that also shows this product. */
+  alsoListedUnder?: string;
+  /** Shown under the name: the model number, or the type when the name has it. */
   model?: string;
   category: string;
   tagline: string;
@@ -53,12 +60,14 @@ export type Product = {
   accent: "blue" | "deep" | "red" | "slate";
   icon: string;
   /**
-   * Photograph for the card. Solar panels use the real product shot; every
+   * Photograph for the card. Panels, inverters, batteries, EV chargers and heat pumps use the real product shot; every
    * other category shows representative kit, because those model names are
    * Eagle's own lines.
    */
   image: string;
-  /** Dimension drawing, shown as the second gallery image. */
+  /** Extra photos for the product page, after `image`. */
+  gallery?: string[];
+  /** Dimension drawing, shown as the last gallery image. */
   drawing?: string;
   /** Manufacturer datasheet PDF behind the download button. */
   datasheetUrl?: string;
@@ -110,7 +119,8 @@ export const productCategories: ProductCategory[] = [
     slug: "inverters",
     label: "Inverters",
     icon: "cpu",
-    blurb: "String, hybrid and microinverter platforms.",
+    blurb: "Solar and battery-ready hybrid inverters, 5 to 50 kW.",
+    brands: inverterBrands,
     image: "/images/products/inverters-1.jpg",
     gallery: [
       { src: "/images/products/inverters-1.jpg", caption: "Inverters mounted where they can breathe" },
@@ -122,7 +132,8 @@ export const productCategories: ProductCategory[] = [
     slug: "ev-chargers",
     label: "EV Chargers",
     icon: "ev",
-    blurb: "Level 2 charging for homes and fleets.",
+    blurb: "Smart chargers from 7 kW to 22 kW, for homes and workplaces.",
+    brands: evChargerBrands,
     image: "/images/products/ev-chargers-1.jpg",
     gallery: [
       { src: "/images/products/ev-chargers-1.jpg", caption: "Level 2 charging at home, overnight" },
@@ -134,7 +145,8 @@ export const productCategories: ProductCategory[] = [
     slug: "battery-storage",
     label: "Battery Storage",
     icon: "battery",
-    blurb: "Stackable storage from 10 kWh to 40 kWh.",
+    blurb: "Stackable home batteries you can start small and add to.",
+    brands: batteryBrands,
     image: "/images/products/battery-storage-1.jpg",
     gallery: [
       { src: "/images/products/battery-storage-1.jpg", caption: "Rack-mounted stack, sized to the load study" },
@@ -146,7 +158,8 @@ export const productCategories: ProductCategory[] = [
     slug: "heat-pump",
     label: "Heat Pump",
     icon: "thermometer",
-    blurb: "Space and hot-water units that run on solar.",
+    blurb: "Hot water heat pumps that pair well with solar, 200 to 340 litres.",
+    brands: heatPumpBrands,
     image: "/images/products/heat-pump-1.jpg",
     gallery: [
       { src: "/images/products/heat-pump-1.jpg", caption: "Outdoor unit on an isolated pad" },
@@ -433,381 +446,16 @@ export const products: Product[] = [
   },
 
   // ---- Inverters ----
-  {
-    id: "hx-7-6",
-    name: "Helix Hybrid 7.6",
-    brand: "Helix",
-    category: "inverters",
-    tagline: "Storage-ready hybrid inverter with integrated backup gateway.",
-    specs: [
-      { label: "AC output", value: "7.6 kW" },
-      { label: "Efficiency", value: "97.8%" },
-      { label: "MPPT trackers", value: "2" },
-      { label: "Battery ready", value: "Yes" },
-    ],
-    warranty: "12-year standard, extendable to 20",
-    datasheet: [
-      { label: "Max DC input", value: "11,400 W" },
-      { label: "Max output current", value: "32 A" },
-      { label: "DC voltage range", value: "80 – 550 V" },
-      { label: "Phases", value: "Single-phase" },
-      { label: "Dimensions", value: "665 × 431 × 205 mm" },
-      { label: "Weight", value: "23.5 kg" },
-      { label: "Operating temp.", value: "-13°F to 140°F" },
-      { label: "Enclosure", value: "NEMA 4X" },
-      { label: "Cooling", value: "Natural convection" },
-      { label: "Monitoring", value: "Built-in Wi-Fi + app" },
-    ],
-    bestFor: "Homes adding a battery now or within five years",
-    priceRange: "$3,100 – $4,400 supplied and installed",
-    badge: "Best value",
-    accent: "blue",
-    icon: "cpu",
-    image: "/images/products/inverters-1.jpg",
-  },
-  {
-    id: "mi-q8",
-    name: "Meridian Q8 Microinverter",
-    brand: "Meridian",
-    category: "inverters",
-    tagline: "Per-panel conversion for complex or shaded roofs.",
-    specs: [
-      { label: "AC output", value: "384 VA" },
-      { label: "Efficiency", value: "97.5%" },
-      { label: "Panel pairing", value: "Up to 540 W" },
-      { label: "Rapid shutdown", value: "Built in" },
-    ],
-    warranty: "25-year limited",
-    datasheet: [
-      { label: "Max DC input", value: "540 W per module" },
-      { label: "Max output current", value: "1.6 A" },
-      { label: "DC voltage range", value: "22 – 60 V" },
-      { label: "Phases", value: "Single-phase" },
-      { label: "Dimensions", value: "212 × 175 × 30 mm" },
-      { label: "Weight", value: "1.9 kg" },
-      { label: "Operating temp.", value: "-40°F to 149°F" },
-      { label: "Enclosure", value: "NEMA 6" },
-      { label: "Cooling", value: "Natural convection" },
-      { label: "Monitoring", value: "Per-panel, via gateway" },
-    ],
-    bestFor: "Shaded, dormered or multi-orientation roofs",
-    priceRange: "$180 – $240 per module installed",
-    accent: "deep",
-    icon: "cpu",
-    image: "/images/products/inverters-3.jpg",
-  },
-  {
-    id: "hx-11-4",
-    name: "Helix Commercial 11.4",
-    brand: "Helix",
-    category: "inverters",
-    tagline: "Three-phase string inverter for light commercial arrays.",
-    specs: [
-      { label: "AC output", value: "11.4 kW" },
-      { label: "Efficiency", value: "98.2%" },
-      { label: "MPPT trackers", value: "3" },
-      { label: "Phases", value: "Three-phase" },
-    ],
-    warranty: "10-year standard",
-    datasheet: [
-      { label: "Max DC input", value: "17,100 W" },
-      { label: "Max output current", value: "16 A per phase" },
-      { label: "DC voltage range", value: "200 – 1000 V" },
-      { label: "Phases", value: "Three-phase" },
-      { label: "Dimensions", value: "700 × 525 × 245 mm" },
-      { label: "Weight", value: "31.0 kg" },
-      { label: "Operating temp.", value: "-13°F to 140°F" },
-      { label: "Enclosure", value: "NEMA 4X" },
-      { label: "Cooling", value: "Active, variable-speed fan" },
-      { label: "Monitoring", value: "Ethernet + app" },
-    ],
-    bestFor: "Large homes and light commercial on three-phase service",
-    priceRange: "$3,600 – $5,200 supplied and installed",
-    accent: "slate",
-    icon: "cpu",
-    image: "/images/products/inverters-2.jpg",
-  },
+  ...inverters,
 
   // ---- Batteries ----
-  {
-    id: "vault-13",
-    name: "Eagle Vault 13.5",
-    brand: "Eagle",
-    category: "battery-storage",
-    tagline: "Whole-home backup in a single wall-mounted unit.",
-    specs: [
-      { label: "Usable capacity", value: "13.5 kWh" },
-      { label: "Continuous output", value: "7.6 kW" },
-      { label: "Transfer time", value: "< 20 ms" },
-      { label: "Chemistry", value: "LFP" },
-    ],
-    warranty: "10-year, 70% capacity retained",
-    datasheet: [
-      { label: "Peak output", value: "11 kW / 10 s" },
-      { label: "Round-trip efficiency", value: "90%" },
-      { label: "Coupling", value: "AC or DC" },
-      { label: "Cycles", value: "6,000 to 70%" },
-      { label: "Dimensions", value: "1150 × 755 × 155 mm" },
-      { label: "Weight", value: "114 kg" },
-      { label: "Operating temp.", value: "-4°F to 122°F" },
-      { label: "Enclosure", value: "NEMA 3R, indoor or outdoor" },
-      { label: "Stackable", value: "Up to 3 units" },
-    ],
-    bestFor: "Whole-home backup in a single wall-mounted unit",
-    priceRange: "$13,200 – $16,800 supplied and installed",
-    badge: "Best seller",
-    accent: "blue",
-    icon: "battery",
-    image: "/images/products/battery-storage-1.jpg",
-  },
-  {
-    id: "vault-stack",
-    name: "Eagle Vault Stack 40",
-    brand: "Eagle",
-    category: "battery-storage",
-    tagline: "Modular stack that grows from 10 kWh to 40 kWh.",
-    specs: [
-      { label: "Usable capacity", value: "10–40 kWh" },
-      { label: "Continuous output", value: "12 kW" },
-      { label: "Modules", value: "2–8" },
-      { label: "Chemistry", value: "LFP" },
-    ],
-    warranty: "12-year, 70% capacity retained",
-    datasheet: [
-      { label: "Peak output", value: "18 kW / 10 s" },
-      { label: "Round-trip efficiency", value: "91%" },
-      { label: "Coupling", value: "DC-coupled" },
-      { label: "Cycles", value: "8,000 to 70%" },
-      { label: "Dimensions", value: "Rack, 600 × 700 × 1800 mm max" },
-      { label: "Weight", value: "68 kg per module" },
-      { label: "Operating temp.", value: "-4°F to 122°F" },
-      { label: "Enclosure", value: "NEMA 3R floor-standing rack" },
-      { label: "Stackable", value: "2 – 8 modules" },
-    ],
-    bestFor: "Homes that want to start small and add capacity later",
-    priceRange: "$11,400 – $34,000 depending on module count",
-    badge: "New",
-    accent: "deep",
-    icon: "battery",
-    image: "/images/products/battery-storage-2.jpg",
-  },
-  {
-    id: "aegis-16",
-    name: "Aegis Reserve 16",
-    brand: "Aegis",
-    category: "battery-storage",
-    tagline: "High-output storage for homes with large HVAC loads.",
-    specs: [
-      { label: "Usable capacity", value: "16 kWh" },
-      { label: "Continuous output", value: "11.5 kW" },
-      { label: "Surge", value: "22 kW / 10 s" },
-      { label: "Chemistry", value: "LFP" },
-    ],
-    warranty: "10-year limited",
-    datasheet: [
-      { label: "Peak output", value: "22 kW / 10 s" },
-      { label: "Round-trip efficiency", value: "89%" },
-      { label: "Coupling", value: "AC-coupled" },
-      { label: "Cycles", value: "6,000 to 70%" },
-      { label: "Dimensions", value: "1240 × 810 × 200 mm" },
-      { label: "Weight", value: "142 kg" },
-      { label: "Operating temp.", value: "-4°F to 131°F" },
-      { label: "Enclosure", value: "NEMA 4, outdoor rated" },
-      { label: "Stackable", value: "Up to 4 units" },
-    ],
-    bestFor: "Homes running two AC compressors through an outage",
-    priceRange: "$16,500 – $20,900 supplied and installed",
-    accent: "slate",
-    icon: "battery",
-    image: "/images/products/battery-storage-3.jpg",
-  },
+  ...batteries,
 
   // ---- EV chargers ----
-  {
-    id: "amp-48",
-    name: "AmpLine 48A Hardwired",
-    brand: "AmpLine",
-    category: "ev-chargers",
-    tagline: "Fastest Level 2 charging for any modern EV.",
-    specs: [
-      { label: "Output", value: "11.5 kW / 48 A" },
-      { label: "Range added", value: "~44 mi per hour" },
-      { label: "Cable", value: "25 ft, cold-weather" },
-      { label: "Rating", value: "NEMA 4 outdoor" },
-    ],
-    warranty: "5-year manufacturer",
-    datasheet: [
-      { label: "Circuit required", value: "60 A dedicated" },
-      { label: "Connector", value: "J1772 + Tesla adapter" },
-      { label: "Dimensions", value: "437 × 260 × 130 mm" },
-      { label: "Weight", value: "7.4 kg" },
-      { label: "Operating temp.", value: "-22°F to 122°F" },
-      { label: "Enclosure", value: "NEMA 4 / IP66" },
-      { label: "Connectivity", value: "Wi-Fi + Ethernet" },
-      { label: "Load management", value: "Dynamic, whole-home" },
-      { label: "Certification", value: "UL 2594, Energy Star" },
-    ],
-    bestFor: "Households charging a long-range EV overnight",
-    priceRange: "$1,450 – $2,100 supplied and installed",
-    badge: "Best seller",
-    accent: "blue",
-    icon: "ev",
-    image: "/images/products/ev-chargers-1.jpg",
-  },
-  {
-    id: "amp-flex",
-    name: "AmpLine Flex 40A",
-    brand: "AmpLine",
-    category: "ev-chargers",
-    tagline: "Plug-in charger you can take with you when you move.",
-    specs: [
-      { label: "Output", value: "9.6 kW / 40 A" },
-      { label: "Range added", value: "~36 mi per hour" },
-      { label: "Connection", value: "NEMA 14-50" },
-      { label: "Load sharing", value: "Up to 4 units" },
-    ],
-    warranty: "3-year manufacturer",
-    datasheet: [
-      { label: "Circuit required", value: "50 A dedicated" },
-      { label: "Connector", value: "J1772 + Tesla adapter" },
-      { label: "Dimensions", value: "390 × 220 × 120 mm" },
-      { label: "Weight", value: "5.8 kg" },
-      { label: "Operating temp.", value: "-22°F to 122°F" },
-      { label: "Enclosure", value: "NEMA 3R / IP54" },
-      { label: "Connectivity", value: "Wi-Fi" },
-      { label: "Load management", value: "Circuit sharing only" },
-      { label: "Certification", value: "UL 2594, Energy Star" },
-    ],
-    bestFor: "Renters, and anyone who may move house",
-    priceRange: "$950 – $1,500 supplied and installed",
-    badge: "Best value",
-    accent: "slate",
-    icon: "ev",
-    image: "/images/products/ev-chargers-2.jpg",
-  },
-  {
-    id: "amp-fleet",
-    name: "AmpLine Fleet Duo",
-    brand: "AmpLine",
-    category: "ev-chargers",
-    tagline: "Dual-port commercial pedestal with usage metering.",
-    specs: [
-      { label: "Output", value: "2 × 48 A" },
-      { label: "Access control", value: "RFID + app" },
-      { label: "Metering", value: "Revenue grade" },
-      { label: "Mounting", value: "Pedestal or wall" },
-    ],
-    warranty: "5-year commercial",
-    datasheet: [
-      { label: "Circuit required", value: "2 × 60 A, or shared 80 A" },
-      { label: "Connector", value: "2 × J1772" },
-      { label: "Dimensions", value: "1520 × 330 × 220 mm" },
-      { label: "Weight", value: "38 kg" },
-      { label: "Operating temp.", value: "-31°F to 122°F" },
-      { label: "Enclosure", value: "NEMA 4 / IP66" },
-      { label: "Connectivity", value: "Cellular + Ethernet" },
-      { label: "Load management", value: "Site-wide, up to 16 ports" },
-      { label: "Certification", value: "UL 2594, OCPP 1.6J" },
-    ],
-    bestFor: "Workplaces, strata and fleet depots that need billing",
-    priceRange: "$6,800 – $11,500 per pedestal installed",
-    accent: "deep",
-    icon: "ev",
-    image: "/images/products/ev-chargers-3.jpg",
-  },
+  ...evChargers,
 
   // ---- Heat pumps ----
-  {
-    id: "aur-20",
-    name: "Aurora 20 SEER2 Ducted",
-    brand: "Aurora",
-    category: "heat-pump",
-    tagline: "Variable-speed ducted system that runs beautifully on solar.",
-    specs: [
-      { label: "Efficiency", value: "20 SEER2" },
-      { label: "Capacity", value: "2–5 tons" },
-      { label: "Compressor", value: "Inverter-driven" },
-      { label: "Sound", value: "55 dB" },
-    ],
-    warranty: "10-year parts, 12-year compressor",
-    datasheet: [
-      { label: "HSPF2", value: "9.5" },
-      { label: "Heating to", value: "5°F" },
-      { label: "Refrigerant", value: "R-454B, low GWP" },
-      { label: "Stages", value: "Fully variable" },
-      { label: "Outdoor unit", value: "889 × 889 × 1016 mm" },
-      { label: "Air handler", value: "Ducted, matched coil" },
-      { label: "Filtration", value: "MERV 13 capable" },
-      { label: "Control", value: "Smart thermostat + app" },
-      { label: "Certification", value: "AHRI matched, Energy Star" },
-    ],
-    bestFor: "Whole-home heating and cooling on existing ductwork",
-    priceRange: "$12,400 – $19,800 supplied and installed",
-    accent: "blue",
-    icon: "thermometer",
-    image: "/images/products/heat-pump-1.jpg",
-  },
-  {
-    id: "aur-mini",
-    name: "Aurora Multi-Zone Mini Split",
-    brand: "Aurora",
-    category: "heat-pump",
-    tagline: "Room-by-room comfort for additions, garages and offices.",
-    specs: [
-      { label: "Efficiency", value: "23 SEER2" },
-      { label: "Zones", value: "Up to 5" },
-      { label: "Heating to", value: "-4°F" },
-      { label: "Sound", value: "19 dB indoor" },
-    ],
-    warranty: "10-year parts",
-    datasheet: [
-      { label: "HSPF2", value: "10.2" },
-      { label: "Heating to", value: "-4°F" },
-      { label: "Refrigerant", value: "R-454B, low GWP" },
-      { label: "Stages", value: "Fully variable" },
-      { label: "Outdoor unit", value: "952 × 415 × 1333 mm" },
-      { label: "Air handler", value: "Wall, floor or cassette heads" },
-      { label: "Filtration", value: "Washable, per head" },
-      { label: "Control", value: "Per-zone remote + app" },
-      { label: "Certification", value: "AHRI matched, Energy Star" },
-    ],
-    bestFor: "Additions, garages, offices and rooms ductwork never reached",
-    priceRange: "$4,600 – $14,500 depending on zone count",
-    badge: "New",
-    accent: "slate",
-    icon: "snowflake",
-    image: "/images/products/heat-pump-2.jpg",
-  },
-  {
-    id: "aur-hpwh",
-    name: "Aurora Heat Pump Water Heater",
-    brand: "Aurora",
-    category: "heat-pump",
-    tagline: "Cuts water-heating energy by up to 70% versus resistance.",
-    specs: [
-      { label: "Capacity", value: "65 gal" },
-      { label: "UEF", value: "4.05" },
-      { label: "Modes", value: "5 incl. vacation" },
-      { label: "Control", value: "App + schedule" },
-    ],
-    warranty: "10-year tank",
-    datasheet: [
-      { label: "First-hour rating", value: "89 gal" },
-      { label: "Recovery", value: "26 gal/hr, hybrid mode" },
-      { label: "Refrigerant", value: "R-134a" },
-      { label: "Backup element", value: "4.5 kW resistance" },
-      { label: "Dimensions", value: "1880 × 600 mm diameter" },
-      { label: "Weight", value: "150 kg dry" },
-      { label: "Ambient range", value: "37°F to 145°F" },
-      { label: "Sound", value: "49 dB" },
-      { label: "Certification", value: "Energy Star, UEF 4.05" },
-    ],
-    bestFor: "Replacing an electric resistance water heater",
-    priceRange: "$3,400 – $5,200 supplied and installed",
-    accent: "deep",
-    icon: "flame",
-    image: "/images/products/heat-pump-3.jpg",
-  },
+  ...heatPumps,
 
   // ---- Air conditioning ----
   {
@@ -1091,6 +739,11 @@ export function getProductsByCategory(category?: string | null) {
   return products.filter((product) => product.category === category);
 }
 
+/** Whether a product belongs on a brand's page. */
+export function isListedUnder(product: Product, brandName: string) {
+  return product.brand === brandName || product.alsoListedUnder === brandName;
+}
+
 /**
  * Async accessor so the catalogue can be swapped for a CMS or PIM call without
  * touching any consumer. The products route streams this behind a Suspense
@@ -1111,7 +764,7 @@ export function getRelatedProducts(product: Product, limit = 3) {
     .slice(0, limit);
 }
 
-/** Panel prices are kept in the data but hidden. Set to `true` to show them. */
+/** Product prices are kept in the data but hidden. Set to `true` to show them. */
 const SHOW_PRODUCT_PRICES: boolean = false;
 
 /** Supply-only price before and after 10% GST, or null while prices are hidden. */

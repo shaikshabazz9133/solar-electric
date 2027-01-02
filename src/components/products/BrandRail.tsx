@@ -8,8 +8,9 @@ const arrow =
   "absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-white text-ink-800 shadow-lift ring-1 ring-ink-200 transition-colors hover:bg-brand-50 hover:text-brand-700 sm:grid";
 
 /**
- * One sliding row for when there are more brand tiles than fit side by side:
- * swipe on a phone, arrows on larger screens. Children are `<li>` elements.
+ * The single row of brand tiles, the same in every category. Tiles stretch to
+ * fill it; when there are more than fit (six on a desktop) the row slides, by
+ * swipe or by arrows, with its scrollbar hidden. Children are `<li>` elements.
  */
 export function BrandRail({
   active,
@@ -68,7 +69,7 @@ export function BrandRail({
       <ul
         ref={rail}
         onScroll={measure}
-        className="no-scrollbar -mx-4 -my-8 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 py-8 *:w-[44%] *:shrink-0 *:snap-start sm:gap-4 sm:*:w-[calc((100%-2rem)/3)] lg:*:w-[calc((100%-4rem)/5)]"
+        className="no-scrollbar -mx-4 -my-8 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 py-8 *:min-w-[40%] *:shrink-0 *:grow *:basis-0 *:snap-start sm:gap-4 sm:*:min-w-[calc((100%-3rem)/4)] lg:*:min-w-[calc((100%-5rem)/6)]"
       >
         {children}
       </ul>

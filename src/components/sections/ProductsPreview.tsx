@@ -8,7 +8,7 @@ import { Icon } from "@/lib/icons";
 import { productCategories, products } from "@/lib/data/products";
 import { ProductCard } from "@/components/products/ProductCard";
 
-const featured = ["jinko-510", "vault-13", "amp-48"];
+const featured = ["jinko-510", "sungrow-sbr-module", "zappi-2h22tw-t"];
 
 export function ProductsPreview() {
   const shown = products.filter((product) => featured.includes(product.id));

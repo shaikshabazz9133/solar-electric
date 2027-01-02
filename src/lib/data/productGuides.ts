@@ -424,11 +424,11 @@ export const categoryGuides: Record<string, CategoryGuide> = {
   inverters: {
     title: "Inverters",
     intro:
-      "The inverter is the one component in a solar system that works every second the sun is up. We stock string, hybrid and microinverter platforms chosen for grid compliance, thermal headroom and a manufacturer that still answers the phone in year twelve.",
+      "The inverter is the one component in a solar system that works every second the sun is up. We supply solar and battery-ready hybrid inverters from Sungrow, GoodWe, Sigenergy and FoxESS, for single-phase and three-phase properties.",
     heroImage: { src: "/images/hero/conduit-rough-in.jpg", position: "center 45%" },
     rangeTitle: "The inverters we stock",
     rangeDescription:
-      "Three platforms cover almost every job we quote — a storage-ready hybrid, a per-panel microinverter for difficult roofs, and a three-phase string unit for light commercial. Pricing depends on system design, so we quote rather than list.",
+      "Choose a brand to see its inverters, then ask us which one suits your roof, your power supply and any battery plans.",
     sections: [
       {
         heading: "What is a solar inverter and why do you need one?",
@@ -489,7 +489,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
       {
         heading: "Buy an inverter with expert installation",
         body: [
-          "Looking for an inverter for a home or a small commercial site? We supply and install string, hybrid and microinverter platforms — including battery-ready hybrids for anyone planning storage later — and we handle the sizing, permitting, interconnection and commissioning as one job.",
+          "Looking for an inverter for a home or a small commercial site? We supply and install string and hybrid inverters — including battery-ready hybrids for anyone planning storage later — and we handle the sizing, permitting, interconnection and commissioning as one job.",
           "Honest advice on sizing, efficiency and compatibility is the point. No hidden costs, no pushy sales — just a system spec'd around the load you actually have and the roof you actually own.",
         ],
       },
@@ -776,16 +776,16 @@ export const categoryGuides: Record<string, CategoryGuide> = {
   "ev-chargers": {
     title: "EV Chargers",
     intro:
-      "A Level 2 charger turns overnight parking into a full battery. We supply and install hardwired and plug-in units for homes, plus metered dual-port pedestals for workplaces and fleets — all wired by licensed electricians who size the circuit before they sell you the box.",
+      "Wake up to a full battery. We supply and install smart EV chargers from Zappi, GoodWe and FoxESS, and our licensed electricians check your switchboard before we recommend one.",
     heroImage: { src: "/images/products/ev-chargers-1.jpg", position: "center 60%" },
     rangeTitle: "The chargers we stock",
     rangeDescription:
-      "Three units cover almost every job: a hardwired 48 A charger for fast overnight charging, a portable 40 A plug-in for anyone who may move, and a dual-port commercial pedestal with revenue-grade metering.",
+      "Choose a brand to see its chargers, then ask us which one suits your car, your power supply and your solar.",
     sections: [
       {
-        heading: "What is a Level 2 EV charger and why do you need one?",
+        heading: "What is a home EV charger and why do you need one?",
         body: [
-          "A Level 2 charger runs on a dedicated 240-volt circuit and adds roughly 25 to 45 miles of range per hour, against the 3 to 5 miles an hour you get from a standard wall outlet. That difference is what turns charging from something you plan around into something that simply happens while you sleep.",
+          "A 7 kW home charger runs on its own 230-volt circuit and adds roughly 40 km of range per hour, against about 10 km an hour from a standard power point. That difference is what turns charging from something you plan around into something that simply happens while you sleep.",
           "Whether you are comparing EV charger prices, working out what circuit your switchboard can carry, or trying to charge two cars on one supply, the install matters more than the box. A charger is a continuous load running for hours at a time, and it has to be wired accordingly.",
         ],
       },
@@ -793,20 +793,20 @@ export const categoryGuides: Record<string, CategoryGuide> = {
         heading: "Types of EV chargers",
         subsections: [
           {
-            heading: "Level 1 — the cable in the boot",
-            body: "The portable cable that came with the car, plugged into an ordinary outlet. It adds 3 to 5 miles of range per hour, which is enough for a short commute and nothing else. Useful as a backup; not a charging strategy.",
+            heading: "Portable — the cable in the boot",
+            body: "The portable cable that came with the car, plugged into an ordinary power point. It adds about 10 km of range per hour, which is enough for a short commute and nothing else. Useful as a backup; not a charging strategy.",
           },
           {
-            heading: "Level 2 hardwired — the standard home install",
-            body: "Wired permanently to a dedicated 40 to 60 amp circuit. Faster, safer for continuous load, weather-rated for outdoor mounting, and eligible for incentives that plug-in units sometimes are not. This is what we install on most homes.",
+            heading: "7 kW single-phase — the standard home install",
+            body: "Wired permanently to its own circuit, and weather-rated for outdoor mounting. It fills most cars overnight and runs on the single-phase supply most homes already have.",
           },
           {
-            heading: "Level 2 plug-in — portable and moveable",
-            body: "The same charging speed as a hardwired unit, but terminated in a NEMA 14-50 plug so it can be unplugged and taken with you. The right answer for renters and anyone who expects to move within a few years.",
+            heading: "11 and 22 kW three-phase — faster charging",
+            body: "For homes and workplaces with three-phase power. Many cars limit how fast they charge from a wall unit, often to 11 kW, so check your car before paying for 22 kW.",
           },
           {
             heading: "DC fast charging — not a home product",
-            body: "The 50 kW and up chargers you see at highway stops need three-phase supply and switchgear that no house has. We mention it only so you can rule it out: home charging is Level 2, and that is not a compromise.",
+            body: "The 50 kW and up chargers you see at highway stops need three-phase supply and switchgear that no house has. We mention it only so you can rule it out: a wall charger overnight is all a home needs.",
           },
         ],
       },
@@ -818,7 +818,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
         subsections: [
           {
             heading: "Circuit and breaker size",
-            body: "A charger is a continuous load, so the circuit is rated at 125% of its draw. A 48 A charger needs a 60 A breaker and the cable to match; a 40 A unit needs 50 A. We check what your board can carry before we quote, not after.",
+            body: "A 7 kW charger draws about 32 amps for hours at a time, so it needs its own circuit with the breaker and cable to match. We check what your board can carry before we quote, not after.",
           },
           {
             heading: "Load management instead of an upgrade",
@@ -826,7 +826,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
           },
           {
             heading: "Cable run and mounting position",
-            body: "Cost scales with distance from the board to the parking space. A charger on the garage wall next to the board is a short job; one at the end of a 90-foot run through a slab is not. We measure it on the site visit and the number we give you includes it.",
+            body: "Cost scales with distance from the board to the parking space. A charger on the garage wall next to the board is a short job; one at the end of a 30-metre run through a slab is not. We measure it on the site visit and the number we give you includes it.",
           },
         ],
       },
@@ -836,16 +836,16 @@ export const categoryGuides: Record<string, CategoryGuide> = {
           "We only install units we are willing to warrant and come back to. Our selection gives you:",
         ],
         bullets: [
-          "UL-listed hardware with Energy Star certification",
+          "Type 2 connectors, the standard plug for electric cars in Australia",
           "Weather-rated enclosures that survive being mounted outside",
           "Dynamic load management, so a service upgrade is often avoidable",
-          "Open protocols on commercial units, so you are not locked to one network",
+          "Solar charging modes, so your car can fill up from your own roof",
         ],
       },
       {
         heading: "Buy an EV charger with expert installation",
         body: [
-          "We supply and install home chargers, dual-car setups with load sharing, and metered commercial pedestals for workplaces and strata. Permits, load calculation, circuit installation, commissioning and app set-up are all part of the same job.",
+          "We supply and install chargers for homes and workplaces. Load calculation, circuit installation, commissioning and app set-up are all part of the same job.",
           "If solar is already on the roof, we will also set the charger to prefer solar hours, so the car fills from the array rather than from the grid whenever the sun is doing the work.",
         ],
       },
@@ -1131,11 +1131,11 @@ export const categoryGuides: Record<string, CategoryGuide> = {
   "battery-storage": {
     title: "Battery Storage",
     intro:
-      "A battery is what turns a solar array from a daytime bill reducer into a system that keeps the lights on. We install LFP storage from 10 kWh to 40 kWh, sized off your actual load study rather than off whatever fits the wall.",
+      "A battery is what turns a solar array from a daytime bill reducer into a system that keeps the lights on. We supply and install stackable batteries from Sungrow, GoodWe, Sigenergy and FoxESS, sized to the power your home actually uses.",
     heroImage: { src: "/images/hero/lighting-retrofit.jpg", position: "center 45%" },
     rangeTitle: "The batteries we stock",
     rangeDescription:
-      "All lithium iron phosphate — no exceptions. Chosen on cycle life, sustained output in heat and whether the backup gateway actually transfers cleanly when the grid drops.",
+      "Choose a brand to see its batteries. Most are sold as modules that stack together, so ask us for the full list of parts your home needs.",
     sections: [
       {
         heading: "What does a home battery actually do?",
@@ -1157,7 +1157,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
           },
           {
             heading: "Modular stacks — start small and grow",
-            body: "Rack-mounted systems that begin at two modules and expand to eight. You buy the capacity you need now and add to it as your load grows or an EV arrives, without replacing what you already own.",
+            body: "Batteries built from modules that stack on top of each other, usually starting at two or three. You buy the capacity you need now and add to it as your load grows or an EV arrives, without replacing what you already own.",
           },
         ],
       },
@@ -1169,11 +1169,11 @@ export const categoryGuides: Record<string, CategoryGuide> = {
         subsections: [
           {
             heading: "Usable capacity, in kWh",
-            body: "How much energy the battery holds. A typical household uses 8 to 15 kWh between sunset and sunrise, so a 13.5 kWh unit covers a normal evening. Read usable capacity, not nominal — the difference between the two is not yours to use.",
+            body: "How much energy the battery holds. A typical household uses 8 to 15 kWh between sunset and sunrise, so a 10 to 15 kWh stack covers a normal evening. Read usable capacity, not nominal — the difference between the two is not yours to use.",
           },
           {
             heading: "Continuous output, in kW",
-            body: "How much power it can deliver at once. This is what decides whether the air conditioning runs during an outage. A 7.6 kW battery will not start a large AC compressor; an 11.5 kW one with a 22 kW surge will. Capacity is duration, output is capability.",
+            body: "How much power it can deliver at once. This is what decides whether the air conditioning runs during an outage. A small battery may run the lights and fridge but not a large air conditioner. Capacity is how long it lasts; output is what it can run.",
           },
           {
             heading: "Backup scope",
@@ -1184,12 +1184,12 @@ export const categoryGuides: Record<string, CategoryGuide> = {
       {
         heading: "Quality storage, honestly specified",
         body: [
-          "Everything we quote is lithium iron phosphate, and every unit is one we have commissioned and monitored ourselves. Our range gives you:",
+          "Every battery in this range is lithium iron phosphate (LFP). Our range gives you:",
         ],
         bullets: [
-          "LFP chemistry — no thermal runaway risk, and far longer cycle life",
-          "Warranties measured in cycles and retained capacity, not just years",
-          "Backup gateways that transfer in under 20 ms, so nothing reboots",
+          "LFP chemistry, which copes better with heat and lasts for more charge cycles",
+          "Modules you can add to later, so you only buy what you need now",
+          "Backup options that keep your home running when the grid goes down",
           "Monitoring that shows state of charge, flow and backup readiness",
         ],
       },
@@ -1480,358 +1480,83 @@ export const categoryGuides: Record<string, CategoryGuide> = {
     },
   },
   "heat-pump": {
-    title: "Heat Pumps",
+    title: "Hot Water Heat Pumps",
     intro:
-      "A heat pump is the single largest load in most homes and the one most worth getting right. We install ducted systems, multi-zone mini splits and heat pump water heaters — all sized off a Manual J load calculation, not off what the old unit happened to be.",
-    heroImage: { src: "/images/products/heat-pump-3.jpg", position: "center 50%" },
-    rangeTitle: "The systems we stock",
+      "Hot water is one of the biggest energy costs in most homes. A heat pump makes it with far less power than a standard electric tank. We supply and install systems from Haier, Midea, Reclaim, Rinnai and Stiebel Eltron.",
+    heroImage: {
+      src: "/images/products/heat-pump-cutouts/rinnai-outdoors-wide.webp",
+      position: "center 50%",
+    },
+    rangeTitle: "The hot water systems we stock",
     rangeDescription:
-      "Variable-speed equipment throughout, because a heat pump that modulates runs quieter, dehumidifies properly and pairs far better with a solar array than one that only knows on and off.",
+      "Choose a brand to see its hot water systems. Not sure which size you need? Tell us how many people live in your home and we will help.",
     sections: [
       {
-        heading: "What is a heat pump and why do you need one?",
+        heading: "What is a hot water heat pump?",
         body: [
-          "A heat pump moves heat rather than making it. In summer it pulls heat out of your house; in winter it runs the same cycle backwards and pulls heat in from outside, even when it is cold out there. Because it is moving energy instead of burning or resisting, it delivers three to four units of heat for every unit of electricity it draws.",
-          "That efficiency is why it matters for anyone with solar. Heating and cooling is typically half a home's energy use, and a heat pump is the one appliance that turns rooftop production into comfort at a three-to-one ratio.",
+          "A hot water heat pump takes heat from the air outside and uses it to warm the water in a tank. It works like a fridge in reverse. Because it moves heat instead of making it, it uses much less power than a standard electric hot water system.",
+          "It also works well with solar. You can set it to heat the tank in the middle of the day, when your panels are making the most power, and use that hot water at night.",
         ],
       },
       {
-        heading: "Types of heat pump systems",
+        heading: "Types of hot water systems",
         subsections: [
           {
-            heading: "Ducted air-source — the whole-home replacement",
-            body: "A variable-speed outdoor unit and a matched air handler feeding your existing ductwork. The straight swap for a conventional AC and furnace, and the right answer when the duct system is in reasonable condition. Handles heating and cooling from one system.",
+            heading: "All-in-one heat pump",
+            body: "The heat pump sits on top of the tank, so there is only one unit to install. Most of our range is this type, with tanks from 200 to 340 litres.",
           },
           {
-            heading: "Multi-zone mini split — rooms ducts never reached",
-            body: "One outdoor unit feeding up to five indoor heads, each with its own thermostat. No ductwork at all, which makes it the answer for additions, garages, converted attics and offices — and for whole houses where the duct system is beyond saving.",
+            heading: "Electric instant water heater",
+            body: "A small wall unit that heats water as you use it, with no tank. It needs a three-phase power supply, so we check your switchboard first. This is not a heat pump and uses a lot of power while it is running.",
           },
           {
-            heading: "Heat pump water heater — the quiet win",
-            body: "The same technology applied to the hot water tank. It uses roughly a third of the energy of an electric resistance heater, fits the same footprint, and is usually the cheapest efficiency upgrade in the whole house.",
-          },
-          {
-            heading: "Cold-climate variants",
-            body: "Modern inverter-driven units hold useful heating capacity down to -4°F. Backup resistance heat exists for the handful of hours a year below that, rather than being the primary heat source it used to be.",
+            heading: "Gas instant water heater",
+            body: "Heats water with gas as it flows through, so it does not run out. It suits homes that already have gas and little room for a tank.",
           },
         ],
       },
       {
-        heading: "Sizing a heat pump to your home",
+        heading: "Choosing the right size",
         body: [
-          "Oversizing is the most common fault we find in existing installs, and it makes comfort worse, not better:",
+          "The right tank depends on how many people live in your home and when they use hot water:",
         ],
         subsections: [
           {
-            heading: "Manual J, not rule of thumb",
-            body: "We calculate the actual heating and cooling load from your building envelope, orientation, glazing and infiltration. Sizing off the old unit's capacity just perpetuates whatever mistake was made last time.",
+            heading: "Smaller homes",
+            body: "A tank of around 200 to 250 litres suits many smaller households.",
           },
           {
-            heading: "Why oversizing hurts",
-            body: "An oversized system satisfies the thermostat quickly and shuts down before it has dehumidified anything. The house is cold and clammy, the compressor short-cycles, and it wears out early. A right-sized variable-speed unit runs longer at lower output and holds humidity where it should be.",
+            heading: "Larger families",
+            body: "Look at 280 litres or more, especially if several people shower at the same time of day. A bigger tank also lets you store more hot water from your solar.",
           },
           {
-            heading: "Ductwork and airflow",
-            body: "A high-efficiency system on undersized ductwork will never reach its rated numbers. We measure static pressure before we quote, and if the ducts need work we say so up front rather than discovering it at commissioning.",
+            heading: "Cold areas",
+            body: "In cold places like Canberra, check the lowest air temperature the heat pump can work in, and choose a model with a booster element for the coldest mornings.",
           },
         ],
       },
       {
-        heading: "Quality equipment, honestly specified",
-        body: [
-          "Everything we quote is AHRI-matched as a system, because a mismatched coil and condenser will not deliver the rated efficiency no matter what the box says. Our range gives you:",
-        ],
+        heading: "What to check before you buy",
         bullets: [
-          "Fully variable inverter-driven compressors, not single or two-stage",
-          "Low-GWP R-454B refrigerant across the ducted and mini split range",
-          "Manual J load calculation on every job, included in the quote",
-          "Energy Star certification, so federal and utility incentives apply",
+          "Space: most units are about 2 metres tall and need clear air around them",
+          "Noise: keep the unit away from bedrooms and your neighbour's windows",
+          "Power: some models plug in, others must be wired in by an electrician",
+          "Controls: a timer or app lets you heat water while your solar is working",
         ],
       },
       {
-        heading: "Buy a heat pump with expert installation",
+        heading: "Installation and rebates",
         body: [
-          "We supply and install ducted systems, multi-zone mini splits and heat pump water heaters, with load calculation, duct assessment, permitting, electrical work, commissioning and airflow balancing all part of the same job.",
-          "Where there is solar on the roof we will also set the schedule to pre-cool or pre-heat during production hours, so the array carries the load instead of the grid.",
+          "We take care of the electrical work, arrange the plumbing, remove your old system and set the timer to suit your solar or your power plan.",
+          "Many heat pumps qualify for small-scale technology certificates (STCs), which lower the up-front cost. Some states offer more help. What you can get depends on the model, where you live and the system you are replacing, so we check this before we quote.",
         ],
       },
     ],
     closing: {
       lead: "Browse the range above, or ",
-      label: "book a load calculation",
+      label: "ask us which size you need",
       href: "/contact",
-      trail: " and we will size the system against your actual house.",
-    },
-    detail: {
-      features: [
-        "Up to 23 SEER2 cooling efficiency",
-        "Heating down to -4°F",
-        "Fully variable inverter compressors",
-        "Low-GWP R-454B refrigerant",
-        "Manual J sizing on every job",
-        "Energy Star certified throughout",
-      ],
-      about: {
-        heading: "About the range",
-        body: [
-          "Almost every efficiency claim on a heat pump datasheet assumes a correctly sized system on adequate ductwork, commissioned properly and charged to spec. Get any of those wrong and a 20 SEER2 unit performs like a 14. That is why we spend more time on the load calculation and the duct assessment than on the equipment selection.",
-          "The three systems we carry cover three different problems. The ducted unit replaces a conventional AC and furnace on existing ducts. The multi-zone mini split conditions rooms that ductwork never reached. The heat pump water heater is the cheapest efficiency upgrade in the house and gets specified far too rarely.",
-        ],
-      },
-      pricing: {
-        heading: "Heat pump pricing by system type",
-        intro:
-          "Supply-and-install pricing — equipment, load calculation, electrical, refrigerant lines, commissioning and airflow balancing. Duct replacement and electrical upgrades are quoted separately.",
-        columns: ["System type", "Capacity", "Installed price", "Best for"],
-        rows: [
-          ["Ducted, single zone", "2 – 3 tons", "$12,400 – $15,600", "Average home on existing ducts"],
-          ["Ducted, large home", "4 – 5 tons", "$15,800 – $19,800", "Larger or two-storey homes"],
-          ["Mini split, single zone", "9k – 18k BTU", "$4,600 – $6,800", "One room, addition or garage"],
-          ["Mini split, multi-zone", "3 – 5 heads", "$9,800 – $14,500", "Whole home without ductwork"],
-          ["Heat pump water heater", "65 gal", "$3,400 – $5,200", "Replacing electric resistance"],
-        ],
-        note:
-          "Prices are before the federal efficiency credit and any utility rebate, both of which we file for. Duct replacement, electrical panel work and condensate re-routing are priced on inspection.",
-      },
-      priceCards: {
-        heading: "Common configurations",
-        items: [
-          { name: "Heat pump water heater", price: "$3,400", note: "Cheapest efficiency win" },
-          { name: "Single-zone mini split", price: "$4,600", note: "Garage or addition" },
-          { name: "3-ton ducted system", price: "$12,400", note: "Most common whole-home" },
-          { name: "4-zone mini split", price: "$12,900", note: "Whole home, no ducts" },
-        ],
-      },
-      priceNotes: [
-        {
-          heading: "Whole-home ducted replacement",
-          intro:
-            "The most common job we quote — replacing a conventional AC and gas or resistance furnace with a single heat pump.",
-          bullets: [
-            { label: "3-ton variable-speed ducted system", body: "approximately $12,400 – $15,600 supplied and installed" },
-            { label: "Ideal for", body: "an average home with ductwork in serviceable condition" },
-            { label: "What drives the price", body: "capacity, duct condition, electrical capacity and whether the air handler location needs work" },
-          ],
-          closing:
-            "Where the ducts need replacing as well, budget another $4,000 to $9,000. We measure static pressure before quoting so this is never a surprise.",
-        },
-        {
-          heading: "Rooms without ductwork",
-          intro:
-            "Additions, garage conversions, attic offices and sunrooms — anywhere the duct system never reached.",
-          bullets: [
-            { label: "Single-zone mini split", body: "approximately $4,600 – $6,800 installed" },
-            { label: "Multi-zone, 3 to 5 heads", body: "approximately $9,800 – $14,500 installed" },
-            { label: "Per-zone control", body: "each head has its own thermostat, so unused rooms cost nothing to leave off" },
-          ],
-          closing:
-            "Multi-zone systems also make sense as a whole-home solution where replacing the ductwork would cost more than going without it.",
-        },
-        {
-          heading: "Hot water",
-          intro:
-            "The upgrade with the shortest payback in the house, and the one most often overlooked.",
-          bullets: [
-            { label: "65 gallon heat pump water heater", body: "approximately $3,400 – $5,200 installed" },
-            { label: "Energy reduction", body: "roughly 70% against an electric resistance tank" },
-            { label: "Needs", body: "about 700 cubic feet of air around it — a garage or utility room, not a closet" },
-          ],
-          closing:
-            "On a household still running a resistance tank, this typically pays for itself in three to five years without any other change.",
-        },
-      ],
-      tables: [
-        {
-          heading: "Efficiency and running cost compared",
-          intro:
-            "What each system costs to run against the equipment it usually replaces. Indicative annual figures for an average home at $0.14/kWh.",
-          columns: ["System", "Efficiency", "Annual running cost", "Replaces"],
-          rows: [
-            ["Ducted heat pump", "20 SEER2 / 9.5 HSPF2", "$1,050 – $1,400", "AC + gas or electric furnace"],
-            ["Multi-zone mini split", "23 SEER2 / 10.2 HSPF2", "$900 – $1,250", "Window units, space heaters"],
-            ["Older central AC", "13 SEER", "$1,700 – $2,200", "—"],
-            ["Heat pump water heater", "UEF 4.05", "$120 – $180", "Electric resistance tank"],
-            ["Electric resistance tank", "UEF 0.92", "$480 – $620", "—"],
-          ],
-          note:
-            "Running costs assume typical Central Texas heating and cooling degree days. A solar array covering daytime production reduces every figure above substantially.",
-        },
-      ],
-      series: {
-        heading: "The system families we install",
-        intro:
-          "Four configurations cover everything from a single hot room to a whole-home changeover off gas.",
-        items: [
-          {
-            heading: "Ducted variable-speed",
-            body: "An inverter-driven outdoor unit and matched air handler on your existing ductwork. Modulates continuously rather than cycling, which holds temperature within a degree and dehumidifies properly. The straight replacement for a conventional AC and furnace.",
-          },
-          {
-            heading: "Single-zone mini split",
-            body: "One outdoor unit, one indoor head, no ducts. A three-inch penetration through the wall for the line set and that is the extent of the disruption. The answer for a garage, addition, sunroom or attic office.",
-          },
-          {
-            heading: "Multi-zone mini split",
-            body: "One outdoor unit feeding up to five heads, each independently controlled. Rooms you are not using cost nothing to leave off. Also the practical whole-home option where the ductwork is beyond economic repair.",
-          },
-          {
-            heading: "Heat pump water heater",
-            body: "The same cycle applied to a 65 gallon tank, using roughly a third of the energy of a resistance element. Hybrid mode brings the backup element in only during heavy draw. Needs air volume around it, so a garage or utility room rather than a closet.",
-          },
-        ],
-        note:
-          "Every system is AHRI-matched and Energy Star certified, which is what makes the federal efficiency credit and utility rebates applicable — we confirm eligibility before quoting.",
-      },
-      pros: {
-        heading: "What we like",
-        items: [
-          "Three to four units of heat delivered per unit of electricity drawn",
-          "One system for heating and cooling — no separate furnace to maintain",
-          "Variable-speed operation that actually dehumidifies instead of short-cycling",
-          "Pairs with solar better than any other load in the house",
-          "Low-GWP refrigerant, so the system is not obsolete on the next phase-down",
-        ],
-      },
-      cons: {
-        heading: "Worth knowing before you sign",
-        items: [
-          "Up-front cost is higher than a like-for-like AC replacement",
-          "Efficiency depends entirely on correct sizing and adequate ductwork",
-          "Below about -4°F capacity falls off and backup resistance heat takes over",
-          "Heat pump water heaters need air volume — a sealed closet will not work",
-          "A cheap install on a good unit performs worse than a good install on an average one",
-        ],
-      },
-      why: {
-        heading: "Why these systems suit Central Texas",
-        intro:
-          "Long cooling seasons, high humidity and a short mild winter. That combination rewards very different equipment than a northern climate does.",
-        points: [
-          {
-            heading: "Sized for humidity, not just heat",
-            body: "An oversized system cools fast and dehumidifies nothing, which is why so many homes here feel cold and clammy. Variable-speed equipment sized off a Manual J runs longer at lower output and pulls the moisture out properly.",
-          },
-          {
-            heading: "Heating is nearly free here",
-            body: "Our winters sit well inside the range where a heat pump delivers three to four times its input. Backup resistance heat exists for a handful of hours a year, not as the primary source.",
-          },
-          {
-            heading: "The best partner for a solar array",
-            body: "Cooling load peaks in the afternoon, which is exactly when the roof is producing. Pre-cooling on solar hours shifts a large part of your biggest load off the grid entirely.",
-          },
-          {
-            heading: "Ductwork assessed before quoting",
-            body: "We measure static pressure and inspect the runs first. A 20 SEER2 system on undersized ducts performs like a 14, and we would rather tell you that before you buy it than after.",
-          },
-          {
-            heading: "Incentives filed for you",
-            body: "Federal efficiency credits and utility rebates are handled as part of the job, so the quoted number is the number you pay.",
-          },
-        ],
-      },
-      choose: {
-        heading: "Choosing the right system",
-        intro:
-          "Four questions decide this, and the state of your ductwork answers most of them.",
-        points: [
-          {
-            heading: "Existing ducts in good condition",
-            body: "Ducted variable-speed. One system, one thermostat, whole-home heating and cooling, and the least disruptive install of the lot.",
-          },
-          {
-            heading: "One room that is always wrong",
-            body: "Single-zone mini split. A garage, addition or attic office that the ducts never reached properly is a half-day job and a permanent fix.",
-          },
-          {
-            heading: "Ductwork beyond economic repair",
-            body: "Multi-zone mini split. Where replacing ducts costs more than going without them, three to five heads condition the whole house with per-room control.",
-          },
-          {
-            heading: "Still on an electric resistance tank",
-            body: "Heat pump water heater, before anything else. It is the cheapest efficiency upgrade in the house and typically pays back inside five years.",
-          },
-        ],
-      },
-      factors: {
-        heading: "What to weigh before you choose",
-        intro: "Seven questions, worked through on the load calculation visit.",
-        items: [
-          { label: "Actual heating and cooling load", body: "Calculated from the building envelope, not inferred from whatever the old unit happened to be." },
-          { label: "Duct condition and static pressure", body: "Measured before quoting — it decides whether a high-efficiency system can reach its rating." },
-          { label: "Electrical capacity", body: "Spare breaker space and service headroom, particularly when moving off gas." },
-          { label: "Humidity control", body: "How the system behaves at part load, which matters more here than peak capacity does." },
-          { label: "Zoning needs", body: "Whether the house has rooms with genuinely different loads that justify independent control." },
-          { label: "Solar on the roof", body: "An existing or planned array changes the scheduling and improves the economics considerably." },
-          { label: "Noise tolerance", body: "Outdoor unit placement relative to bedrooms and neighbours, and indoor head noise at low fan." },
-        ],
-      },
-      reviews: {
-        heading: "What owners tell us afterwards",
-        intro:
-          "Feedback from the systems we have commissioned, in the words it usually arrives in.",
-        items: [
-          { label: "The house feels different", body: "The most common report is not temperature but humidity — a variable-speed system holds the house dry in a way a short-cycling one never did." },
-          { label: "It is much quieter", body: "Owners consistently mention noise. A modulating compressor spends most of its life at low output, and low output is nearly silent." },
-          { label: "Summer bills drop noticeably", body: "Households replacing a 13 SEER unit typically report cooling costs falling by a third or more in the first full season." },
-          { label: "The water heater was the surprise", body: "People who added a heat pump water heater as an afterthought are usually the most enthusiastic about it." },
-        ],
-        closing:
-          "The complaints we get are almost always about ductwork on systems we did not install — undersized returns and leaking runs that no equipment upgrade can compensate for.",
-      },
-      tips: {
-        heading: "Installation and maintenance",
-        intro:
-          "Five things that decide whether a heat pump delivers its rated efficiency.",
-        items: [
-          "Insist on a Manual J load calculation. A system sized off the old unit's capacity repeats whatever mistake was made last time.",
-          "Have the ductwork measured, not assumed. Static pressure above spec caps the efficiency of any equipment you fit behind it.",
-          "Change filters on schedule. Restricted airflow is the single most common cause of poor performance and premature compressor wear.",
-          "Keep the outdoor unit clear — 24 inches all round, and hose the coil down twice a year. Cottonwood and grass clippings are the usual culprits.",
-          "Give a heat pump water heater the air volume it needs. A sealed closet starves it and forces it onto the resistance element, which defeats the point entirely.",
-        ],
-      },
-      faqs: [
-        {
-          question: "Does a heat pump work in cold weather?",
-          answer:
-            "Yes. Modern inverter-driven units hold useful heating capacity down to -4°F, which is well below anything Central Texas sees in a normal winter. Backup resistance heat exists for the handful of hours a year below that, rather than doing the bulk of the work as older systems did.",
-        },
-        {
-          question: "Is a heat pump cheaper to run than gas?",
-          answer:
-            "In this climate, generally yes, and the gap widens if you have solar. A heat pump delivers three to four units of heat per unit of electricity, where a gas furnace delivers slightly less than one unit of heat per unit of gas. Our winters sit right in the range where the heat pump is most efficient.",
-        },
-        {
-          question: "Why does sizing matter so much?",
-          answer:
-            "An oversized system satisfies the thermostat before it has dehumidified anything, so the house ends up cold and clammy, and the compressor short-cycles itself into an early failure. A correctly sized variable-speed unit runs longer at lower output, which is both more comfortable and cheaper.",
-        },
-        {
-          question: "Can I keep my existing ductwork?",
-          answer:
-            "Often yes, but we measure before we promise. Static pressure above specification will cap the efficiency of whatever you install behind it. If the ducts need work we tell you before you buy the equipment, not after it is commissioned and underperforming.",
-        },
-        {
-          question: "How long does a heat pump last?",
-          answer:
-            "Fifteen to twenty years with routine maintenance, which is comparable to conventional AC. Our warranties run 10 years on parts and 12 on the compressor. Correct sizing does more for lifespan than brand does — short-cycling is what kills compressors.",
-        },
-        {
-          question: "Is a heat pump water heater noisy?",
-          answer:
-            "It runs at about 49 dB, roughly a quiet conversation, and only while it is heating. In a garage or utility room nobody notices. Directly outside a bedroom wall you would, which is one of the reasons we look at placement before quoting.",
-        },
-      ],
-      verdict: {
-        heading: "So, which system should you buy?",
-        body: [
-          "If your ductwork is serviceable, the ducted variable-speed system is the right answer. One unit for heating and cooling, existing ducts, and the least disruptive install available.",
-          "If it is not — or if the problem is one stubborn room rather than the whole house — mini splits win outright. Per-zone control, no ductwork, and a whole-home multi-zone system often costs less than replacing ducts and fitting a ducted unit behind them.",
-          "And if you are still on an electric resistance water heater, do that first regardless of what else you decide. It is the smallest cheque in the range and it has the shortest payback in the house.",
-        ],
-        pullQuote:
-          "Ducts in good shape? Go ducted. Ducts beyond saving, or one bad room? Go mini split. Still on a resistance tank? Fix that before either.",
-      },
+      trail: " and we will recommend a system for your home.",
     },
   },
   "ceiling-vacuum": {
